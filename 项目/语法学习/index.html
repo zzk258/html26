@@ -1,0 +1,2814 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英语语法 · 三级学习地图</title>
+<style>
+:root{
+  --bg:#f7f6f1; --card:#fff; --ink:#17282b; --ink-2:#3d5253; --muted:#758584;
+  --line:#e4e1d6; --green:#0f6b5c; --gold:#a8801f;
+  --shadow:0 1px 2px rgba(23,40,43,.05),0 8px 24px -16px rgba(23,40,43,.28);
+  --sans:-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --serif:'Songti SC','Noto Serif SC',Georgia,'Times New Roman',SimSun,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.7;-webkit-font-smoothing:antialiased}
+/* ===== 顶部 ===== */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(247,246,241,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar-inner{max-width:1100px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:30px;height:30px;border-radius:9px;flex:none;background:linear-gradient(140deg,var(--green),#1c8a72);
+  color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:15px}
+.brand-title{font-size:15px;font-weight:500;white-space:nowrap}
+.brand-sub{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.bar-spacer{flex:1}
+.bar-progress{display:flex;align-items:center;gap:10px}
+.bar-track{width:118px;height:6px;border-radius:99px;background:#e6e3d8;overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#0f6b5c,#39a184);transition:width .5s ease}
+.bar-num{font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* ===== 布局 ===== */
+main{max-width:1100px;margin:0 auto;padding:0 22px 80px}
+.hero{padding:46px 0 24px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:500;margin-bottom:14px}
+.eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--green);display:block}
+h1{margin:0 0 12px;font-family:var(--serif);font-weight:700;font-size:clamp(28px,4.6vw,42px);line-height:1.26;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--green)}
+.lede{max-width:660px;margin:0;color:var(--ink-2);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat-label{font-size:11.5px;color:var(--muted);letter-spacing:.05em;display:block;margin-bottom:3px}
+.stat-value{font-family:var(--serif);font-size:25px;font-weight:700;line-height:1.2;display:block}
+.stat-value small{font-size:13px;font-weight:400;color:var(--muted);font-family:'Noto Sans SC',sans-serif}
+.stat-note{font-size:11.5px;color:var(--muted);display:block;margin-top:1px}
+/* ===== 级别切换 ===== */
+.levelbar{position:sticky;top:51px;z-index:50;background:linear-gradient(var(--bg) 80%,rgba(247,246,241,0));padding:14px 0 10px;margin-bottom:4px}
+.levelbar-inner{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.level-tabs{display:flex;gap:4px;background:#edeadf;padding:4px;border-radius:13px}
+.level-tab{border:none;background:transparent;font:inherit;font-size:13.5px;color:var(--ink-2);padding:7px 18px;border-radius:10px;cursor:pointer;transition:.18s;white-space:nowrap}
+.level-tab:hover{color:var(--ink)}
+.level-tab.on{background:#fff;color:var(--ink);font-weight:500;box-shadow:0 1px 3px rgba(23,40,43,.1)}
+.level-tab b{font-weight:500;font-size:11.5px;color:var(--muted);margin-left:5px}
+.search{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 15px;font:inherit;font-size:13px;color:var(--ink);width:170px;outline:none;transition:.2s;margin-left:auto}
+.search:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(15,107,92,.1)}
+/* ===== 级别概览 ===== */
+.level-intro{padding:20px 0 4px}
+.level-intro h2{margin:0 0 6px;font-family:var(--serif);font-size:24px;font-weight:700;display:flex;align-items:center;gap:10px}
+.level-intro h2 span.lv-en{font-size:12.5px;font-family:var(--sans);font-weight:400;color:var(--muted);letter-spacing:.04em}
+.level-intro p{margin:0;color:var(--ink-2);font-size:14px;max-width:660px}
+.lv-line{height:3px;width:44px;border-radius:2px;margin:14px 0 0}
+/* ===== 单元 ===== */
+.unit{padding-top:36px}
+.unit-head{display:flex;align-items:center;gap:10px;margin-bottom:5px}
+.unit-tag{font-size:10.5px;letter-spacing:.1em;color:#fff;padding:3px 9px;border-radius:6px;font-weight:500;font-family:'Noto Sans SC',sans-serif}
+.unit-title{font-family:var(--serif);font-size:18.5px;font-weight:700}
+.unit-meta{font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.unit-desc{font-size:13px;color:var(--muted);margin:0 0 15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(244px,1fr));gap:11px}
+.card{position:relative;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);
+  border-radius:13px;padding:14px 16px 13px;cursor:pointer;overflow:hidden;box-shadow:var(--shadow);
+  transition:transform .18s,box-shadow .18s,border-color .18s}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--lc);opacity:.85}
+.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(23,40,43,.05),0 14px 30px -18px rgba(23,40,43,.4);border-color:#d8d5c9}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.card-no{font-size:10.5px;letter-spacing:.08em;color:var(--muted);font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:3px}
+.dots i{width:5px;height:5px;border-radius:50%;background:#e0ddd2;display:block}
+.dots i.on{background:var(--lc);opacity:.75}
+.card-title{font-size:15px;font-weight:500;display:block;line-height:1.45;margin-bottom:2px}
+.card-en{font-size:11px;color:var(--muted);display:block;margin-bottom:9px}
+.card-foot{display:flex;align-items:center;gap:6px}
+.card-state{font-size:11px;padding:2px 9px;border-radius:99px;background:#f2f0e8;color:var(--muted)}
+.card.done{background:linear-gradient(180deg,#f2f9f6,#fff 55%);border-color:#c7e0d8}
+.card.done .card-state{background:#e6f0ed;color:var(--green)}
+.card.done .card-check{position:absolute;right:13px;bottom:12px;color:var(--green);font-size:13px}
+/* ===== 考试条 ===== */
+.exam-bar{margin-top:12px;display:flex;align-items:center;gap:13px;border:1px dashed #d5d1c2;border-radius:13px;
+  padding:11px 15px;background:linear-gradient(100deg,#fbfaf5,#fff)}
+.exam-bar.done{border-style:solid;border-color:#c7e0d8;background:linear-gradient(100deg,#f1f9f6,#fff)}
+.exam-icon{width:32px;height:32px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center;
+  font-size:15px;background:#f1efe6;color:#7d8a89}
+.exam-bar.done .exam-icon{background:#dfeee9;color:var(--green)}
+.exam-text{min-width:0;flex:1}
+.exam-name{font-size:13.5px;font-weight:500;display:block;line-height:1.5}
+.exam-sub{font-size:11.5px;color:var(--muted);display:block}
+.exam-btn{border:none;font:inherit;font-size:13px;font-weight:500;color:#fff;background:var(--lc);
+  padding:8px 16px;border-radius:9px;cursor:pointer;transition:.18s;white-space:nowrap}
+.exam-btn:hover{filter:brightness(.92)}
+.exam-btn.ghost{background:#fff;color:var(--ink-2);border:1px solid var(--line)}
+.exam-btn.ghost:hover{border-color:#cfd8d4;background:#f8f7f2}
+/* ===== 打卡 ===== */
+.heat-block{margin-top:52px;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px 22px;box-shadow:var(--shadow)}
+.heat-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:3px}
+.heat-title{font-family:var(--serif);font-size:18px;font-weight:700}
+.heat-meta{font-size:12px;color:var(--muted)}
+.heat-body{margin-top:14px;display:flex;gap:8px;overflow-x:auto;padding-bottom:3px}
+.heat-days{display:grid;grid-template-rows:repeat(7,1fr);gap:4px;font-size:10px;color:var(--muted);line-height:1}
+.heat-days span{height:16px;display:flex;align-items:center}
+.heat-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,16px);grid-auto-columns:16px;gap:4px}
+.cell{width:16px;height:16px;border-radius:3px;background:#eeebe1}
+.cell.l1{background:#c9e3da}.cell.l2{background:#8ec8b7}.cell.l3{background:#3f9d85}.cell.l4{background:#0f6b5c}
+.cell.today{outline:1.5px solid var(--gold);outline-offset:1px}
+.cell.future{background:transparent}
+.legend{display:flex;align-items:center;gap:5px;margin-top:11px;font-size:11px;color:var(--muted)}
+/* ===== 弹层 ===== */
+.overlay{position:fixed;inset:0;z-index:100;display:none;background:rgba(19,32,34,.44);backdrop-filter:blur(3px);padding:24px;overflow-y:auto}
+.overlay.open{display:flex;align-items:flex-start;justify-content:center}
+.sheet{width:100%;max-width:660px;background:#fff;border-radius:19px;box-shadow:0 30px 80px -20px rgba(15,30,32,.5);margin:auto;
+  animation:pop .26s ease;overflow:hidden}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+.sheet-head{padding:20px 24px 16px;border-bottom:1px solid var(--line);position:relative}
+.sheet-kicker{font-size:11px;letter-spacing:.14em;color:var(--lc);font-weight:500;margin-bottom:5px}
+.sheet-title{margin:0;font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.32;padding-right:38px}
+.sheet-en{font-size:12px;color:var(--muted);margin-top:3px}
+.close{position:absolute;top:18px;right:18px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--muted);cursor:pointer;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;transition:.18s}
+.close:hover{background:#f4f2ea;color:var(--ink)}
+.sheet-body{padding:20px 24px 6px;max-height:calc(100vh - 200px);overflow-y:auto}
+.sec-label{font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:500;margin:19px 0 8px;display:flex;align-items:center;gap:7px}
+.sec-label:first-child{margin-top:0}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--line)}
+.summary{margin:0;font-size:14px;color:var(--ink-2);line-height:1.8}
+.pts{margin:0;padding-left:17px}
+.pts li{font-size:13.5px;color:var(--ink-2);margin-bottom:6px;line-height:1.72}
+.pts li::marker{color:var(--lc)}
+.ex{background:#faf9f4;border-left:2px solid var(--lc);border-radius:0 9px 9px 0;padding:8px 13px;margin-bottom:7px}
+.ex p{margin:0}
+.ex .en{font-size:13.5px;color:var(--ink)}
+.ex .cn{font-size:12px;color:var(--muted);margin-top:1px}
+.trap{background:#fdf6e8;border:1px solid #f0e2c2;border-radius:10px;padding:10px 13px;font-size:13px;color:#6d5416;line-height:1.72}
+.trap b{color:#8a6a1f}
+/* 题目 */
+.quiz{border:1px solid var(--line);border-radius:12px;padding:14px 15px;margin-bottom:10px}
+.q-text{font-size:13.5px;font-weight:500;margin:0 0 10px;line-height:1.65}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{text-align:left;font:inherit;font-size:13px;color:var(--ink-2);background:#fafaf7;border:1px solid var(--line);
+  border-radius:8px;padding:8px 11px;cursor:pointer;transition:.16s;line-height:1.5;display:flex;align-items:flex-start;gap:8px}
+.opt:hover:not(:disabled){border-color:var(--lc);background:#f6fbf9}
+.opt:disabled{cursor:default}
+.opt.sel{border-color:var(--lc);background:#f0f7f4;color:var(--ink);font-weight:500}
+.opt.right{background:#ecf7f2;border-color:#7cc3ab;color:#0b5c4e;font-weight:500}
+.opt.wrong{background:#fcefee;border-color:#e6a9a4;color:#9c342c}
+.opt-key{flex:none;width:17px;height:17px;border-radius:5px;background:#eceae1;font-size:10.5px;text-align:center;
+  line-height:17px;color:var(--muted);font-weight:500;margin-top:1px}
+.opt.sel .opt-key{background:#cfe5de;color:#0b5c4e}
+.opt.right .opt-key{background:#bfe3d6;color:#0b5c4e}
+.opt.wrong .opt-key{background:#f3cfcb;color:#9c342c}
+.explain{margin:9px 0 0;font-size:12.5px;color:var(--green);line-height:1.7;padding-left:10px;border-left:2px solid #bfe3d6;display:none}
+.explain.show{display:block}
+/* 底栏 */
+.sheet-foot{padding:14px 24px 18px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;background:#fcfbf7}
+.btn{font:inherit;font-size:13.5px;font-weight:500;border-radius:10px;padding:10px 18px;cursor:pointer;border:1px solid transparent;transition:.18s;flex:1}
+.btn-main{background:var(--lc);color:#fff}
+.btn-main:hover{filter:brightness(.92)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink-2);flex:0 0 auto;padding:10px 15px}
+.btn-ghost:hover{border-color:#cfd8d4;background:#f8f7f2}
+/* 考试结果 */
+.result{display:none;align-items:center;gap:14px;padding:16px 18px;border-radius:13px;margin:4px 0 14px;border:1px solid}
+.result.show{display:flex}
+.result.pass{background:#eef8f3;border-color:#bfe3d6}
+.result.fail{background:#fdf3f2;border-color:#f0cdc8}
+.result-score{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.1;white-space:nowrap}
+.result.pass .result-score{color:#0b5c4e}
+.result.fail .result-score{color:#9c342c}
+.result-text{font-size:13px;line-height:1.6;color:var(--ink-2)}
+.result-text b{display:block;font-size:13.5px;color:var(--ink);font-weight:500}
+.exam-progress{font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap}
+/* toast */
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;
+  font-size:13px;padding:9px 18px;border-radius:99px;z-index:200;pointer-events:none;transition:.28s ease;
+  box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{max-width:1100px;margin:0 auto;padding:36px 22px 0;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.9}
+/* 响应式 */
+@media (max-width:760px){
+  .bar-inner{padding:9px 15px}
+  .brand-sub{display:none}
+  .bar-track{width:64px}
+  main{padding:0 15px 60px}
+  .hero{padding:30px 0 16px}
+  .stats{grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+  .stat{padding:12px 14px}
+  .stat-value{font-size:22px}
+  .levelbar{top:48px;padding:10px 0 8px}
+  .level-tab{padding:6px 13px;font-size:13px}
+  .level-tab b{display:none}
+  .search{width:100%;margin-left:0;order:3}
+  .grid{grid-template-columns:1fr}
+  .overlay{padding:0}
+  .sheet{max-width:100%;border-radius:0;min-height:100vh}
+  .sheet-body{max-height:none;overflow:visible;padding:18px 16px 6px}
+  .sheet-head{padding:18px 16px 14px}
+  .sheet-title{font-size:19px}
+  .sheet-foot{padding:12px 16px;position:sticky;bottom:0;z-index:5}
+  .heat-block{padding:16px 14px;margin-top:36px}
+  .unit-meta{display:none}
+  .exam-bar{flex-wrap:wrap}
+  .exam-btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="bar-inner">
+    <div class="brand">
+      <div class="brand-mark">语</div>
+      <div>
+        <div class="brand-title">英语语法 · 三级学习地图</div>
+        <div class="brand-sub">120 个知识点 · 20 场单元考试</div>
+      </div>
+    </div>
+    <div class="bar-spacer"></div>
+    <div class="bar-progress">
+      <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+      <span class="bar-num" id="barNum">0 / 72</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow"><i></i>Grammar Map · Beginner to Advanced</div>
+    <h1>从认零件，<em>到拆长句</em></h1>
+    <p class="lede">初级打地基、中级搭体系、高级攻难点，最后按《新概念英语》第一册 L1–144 走一遍课文。每个知识点都是「要点 → 例句 → 易错点 → 小测」，每个单元末尾有一场考试，及格线 80%。</p>
+
+    <div class="stats">
+      <div class="stat"><span class="stat-label">已掌握</span><span class="stat-value" id="statDone">0<small> / 120</small></span><span class="stat-note" id="statDoneNote">还没开始</span></div>
+      <div class="stat"><span class="stat-label">通过考试</span><span class="stat-value" id="statExam">0<small> / 20</small></span><span class="stat-note" id="statExamNote">还没有通过记录</span></div>
+      <div class="stat"><span class="stat-label">累计答题</span><span class="stat-value" id="statQuiz">0<small> 题</small></span><span class="stat-note" id="statQuizNote">答对 0 题</span></div>
+      <div class="stat"><span class="stat-label">连续打卡</span><span class="stat-value" id="statStreak">0<small> 天</small></span><span class="stat-note" id="statStreakNote">今天还没练习</span></div>
+    </div>
+  </section>
+
+  <div class="levelbar">
+    <div class="levelbar-inner">
+      <div class="level-tabs" id="tabs"></div>
+      <input class="search" id="search" type="search" placeholder="搜索知识点…" autocomplete="off">
+    </div>
+  </div>
+
+  <section class="level-intro" id="levelIntro"></section>
+  <div id="map"></div>
+
+  <section class="heat-block">
+    <div class="heat-head">
+      <span class="heat-title">学习打卡</span>
+      <span class="heat-meta" id="heatMeta">近 12 周</span>
+    </div>
+    <div class="heat-body">
+      <div class="heat-days"><span>日</span><span></span><span>二</span><span></span><span>四</span><span></span><span>六</span></div>
+      <div class="heat-grid" id="heatGrid"></div>
+    </div>
+    <div class="legend">
+      <span>少</span><span class="cell"></span><span class="cell l1"></span><span class="cell l2"></span><span class="cell l3"></span><span class="cell l4"></span><span>多</span>
+      <span style="margin-left:auto">颜色越深，当天答题越多</span>
+    </div>
+  </section>
+
+  <footer>进度保存在这台设备的浏览器里，换浏览器或清缓存会重置。<br>Enjoy the process.</footer>
+</main>
+
+<div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   级别
+   ========================================================= */
+const LEVELS = [
+  {id:"b", name:"初级", en:"Beginner", color:"#0f6b5c",
+   desc:"先认清词性、句子骨架和三个基础时态。目标是能造出正确的简单句。"},
+  {id:"i", name:"中级", en:"Intermediate", color:"#2a5f8a",
+   desc:"把时态体系补全，加上语态、非谓语和三大从句。目标是读懂大多数句子。"},
+  {id:"a", name:"高级", en:"Advanced", color:"#8c4a3f",
+   desc:"虚拟、倒装、省略、平行结构与写作规范。目标是处理长难句、写出地道表达。"},
+  {id:"n", name:"新概念一", en:"NCE Book 1", color:"#8a6a24",
+   desc:"按《新概念英语》第一册 L1–144 的课文顺序走一遍。每课一个场景，每单元一场考试。"}
+];
+
+/* =========================================================
+   初级数据
+   ========================================================= */
+const U_B = [
+{
+  id:"b1", no:1, title:"词法起步", en:"Parts of Speech",
+  desc:"名词、冠词、代词、数词、形容词、副词、介词——先把七种零件认全。",
+  items:[
+    {
+      id:"b01", lv:1, title:"名词与可数性", en:"Nouns & Countability",
+      sum:"英语名词先判断“能不能数”，再决定用 a/an、复数还是量词。这是冠词和主谓一致的起点。",
+      points:[
+        "可数名词有单复数，前面可加 a/an 或数词：a book / three books。",
+        "不可数名词没有复数，也不能加 a/an，用 much、a little、a piece of 计量。",
+        "词义变则计数变：paper 纸（不可数）→ papers 论文（可数）；chicken 鸡肉 → a chicken 一只鸡。"
+      ],
+      ex:[["There is a lot of information online.","网上有大量信息。"],["She gave me two pieces of advice.","她给了我两条建议。"]],
+      trap:"advice、information、news、equipment、furniture、luggage 都是不可数，不能加 -s，也不能说 an advice。复数加在 piece 上：two pieces of advice。",
+      quiz:[
+        {q:"“他给了我两条建议。”哪个表达正确？", o:["He gave me two advices.","He gave me two pieces of advice.","He gave me two advice."], a:1, e:"advice 不可数，靠 piece 计量，复数加在 piece 上。"},
+        {q:"The news ___ good today.", o:["are","is","were"], a:1, e:"news 虽以 -s 结尾，但不可数，作主语时谓语用单数。"}
+      ]
+    },
+    {
+      id:"b02", lv:1, title:"冠词 a / an / the", en:"Articles",
+      sum:"a/an 是“泛指一个”，the 是“双方都知道的那个”，零冠词是“泛指一类”。选哪个，取决于听的人知不知道你说的是哪一个。",
+      points:[
+        "第一次提到用 a/an，再提到同一个用 the。",
+        "独一无二的事物用 the：the sun、the moon、the Internet。",
+        "复数泛指、不可数泛指不加冠词：Books are expensive. / Water is essential.",
+        "固定搭配：play the piano、in the morning、at night、go to school（上学）。"
+      ],
+      ex:[["I saw a dog in the park. The dog was following a child.","我在公园看到一只狗，那只狗正跟着一个小孩。"],["She goes to school by bus.","她坐公交上学。"]],
+      trap:"go to school 是“去上学”，go to the school 是“去那所学校办事”，加不加 the 意思完全不同。",
+      quiz:[
+        {q:"I bought ___ umbrella yesterday. ___ umbrella is blue.", o:["a / The","an / The","an / An"], a:1, e:"umbrella 以元音音素开头用 an；第二次提到特指，用 the。"},
+        {q:"She plays ___ violin every evening.", o:["a","the","不填"], a:1, e:"演奏乐器固定用 play the + 乐器名。"}
+      ]
+    },
+    {
+      id:"b03", lv:1, title:"代词的六种形式", en:"Pronouns",
+      sum:"同一个“我”，位置一换就要换形式：I / me / my / mine / myself。代词出错，多半是位置判断错了。",
+      points:[
+        "主格作主语，宾格作动词宾语或介词宾语。",
+        "形容词性物主代词（my）后面必须跟名词；名词性物主代词（mine）单独使用。",
+        "反身代词用于主语和宾语同指：I hurt myself.",
+        "everyone / each / somebody 作主语时，谓语用单数。"
+      ],
+      ex:[["This umbrella is mine; hers is in the car.","这把伞是我的，她的在车里。"],["Everyone should bring his or her own laptop.","每个人都应该自带电脑。"]],
+      trap:"介词后面跟宾格：between you and me，不是 between you and I。这是口语里最常见的错。",
+      quiz:[
+        {q:"Between you and ___, this plan has a problem.", o:["I","me","myself"], a:1, e:"between 是介词，后面接宾格 me。"},
+        {q:"This is not my pen; it is ___.", o:["her","hers","she"], a:1, e:"需要一个能独立使用的名词性物主代词，hers = her pen。"}
+      ]
+    },
+    {
+      id:"b04", lv:2, title:"数词与数量表达", en:"Numbers & Quantifiers",
+      sum:"hundred、thousand 加不加 s，分数怎么读，序数词什么时候用——数量表达有三条硬规则。",
+      points:[
+        "hundred/thousand/million 前面有具体数字时不加 s，也不加 of：two hundred students。",
+        "表示笼统的“几百、几千”时加 s 并接 of：hundreds of people、thousands of years。",
+        "分数：分子用基数词，分母用序数词；分子大于 1 时分母加 s：two thirds、three quarters。"
+      ],
+      ex:[["Hundreds of people joined the event.","数百人参加了这场活动。"],["Two thirds of the students passed the exam.","三分之二的学生通过了考试。"]],
+      trap:"“three hundreds students”是错的，应为 three hundred students；hundred 前有数字时不加 s。",
+      quiz:[
+        {q:"___ people gathered in the square.", o:["Hundred of","Hundreds of","Three hundreds"], a:1, e:"笼统的“数百”，用 hundreds of。"},
+        {q:"“三分之二”用英语怎么说？", o:["two third","two thirds","second three"], a:1, e:"分子大于 1，分母序数词加 s：two thirds。"}
+      ]
+    },
+    {
+      id:"b05", lv:2, title:"形容词的顺序", en:"Adjective Order",
+      sum:"一堆形容词叠在一起时，顺序基本固定：观点 → 大小 → 年龄 → 形状 → 颜色 → 国籍 → 材料。",
+      points:[
+        "口诀顺序：限定词 + 观点 + 大小 + 年龄 + 形状 + 颜色 + 国籍 + 材料 + 名词。",
+        "a beautiful small old round brown wooden table（观点-大小-年龄-形状-颜色-材料）。",
+        "修饰 something / anything / nothing / somebody 时，形容词必须后置：something important。"
+      ],
+      ex:[["She bought a lovely little old Chinese vase.","她买了一个可爱的小巧的中国古董花瓶。"],["Is there anything interesting in the report?","报告里有什么有意思的内容吗？"]],
+      trap:"形容词修饰不定代词必须放后面：something important，不能说 important something。",
+      quiz:[
+        {q:"I have ___ to tell you.", o:["important something","something important","some important thing"], a:1, e:"修饰 something 的形容词后置。"},
+        {q:"哪个顺序正确？", o:["a small white wooden house","a wooden white small house","a white small wood house"], a:0, e:"大小 → 颜色 → 材料，这是固定顺序。"}
+      ]
+    },
+    {
+      id:"b06", lv:1, title:"形容词与副词", en:"Adjectives & Adverbs",
+      sum:"形容词修饰名词，副词修饰动词、形容词和整个句子。系动词后面永远接形容词。",
+      points:[
+        "形容词作定语或表语，副词作状语修饰动作。",
+        "系动词（be、look、taste、sound、feel、become）后接形容词：It tastes good.",
+        "hard 既是形容词也是副词；hardly 意思是“几乎不”，不是“努力地”。"
+      ],
+      ex:[["He works hard but earns little.","他工作很努力，但挣得不多。"],["I can hardly hear you.","我几乎听不见你说话。"]],
+      trap:"hardly 不是 hard 的副词形式，而是“几乎不”，意思完全相反。",
+      quiz:[
+        {q:"She sings ___.", o:["beautiful","beautifully","beauty"], a:1, e:"修饰动词 sing 用副词。"},
+        {q:"The soup ___ delicious.", o:["tastes","tastes well","is tasting"], a:0, e:"taste 作系动词，后接形容词；状态动词不用进行时。"}
+      ]
+    },
+    {
+      id:"b07", lv:1, title:"介词基础", en:"Prepositions",
+      sum:"介词有层级：时间从大到小是 in → on → at，地点从大到小也是 in → on → at。剩下靠搭配积累。",
+      points:[
+        "时间：at 具体时刻，on 具体某天，in 月份/年份/季节。",
+        "地点：at 一个点（车站、机场），on 一条线或面，in 一个范围（城市、国家、房间）。",
+        "高频搭配：depend on、be good at、be interested in、be responsible for、apologize for。"
+      ],
+      ex:[["We will meet at 9 a.m. on Monday in December.","我们十二月的周一上午九点见。"],["He is good at solving problems under pressure.","他擅长在压力下解决问题。"]],
+      trap:"arrive at 用于小地点，arrive in 用于城市和国家；discuss 后面直接跟宾语，不加 about。",
+      quiz:[
+        {q:"We arrived ___ Shenzhen at midnight.", o:["at","in","to"], a:1, e:"城市这样的大地点用 arrive in。"},
+        {q:"The meeting is ___ the morning of May 1st.", o:["in","on","at"], a:1, e:"具体到某一天的上午，用 on。"}
+      ]
+    }
+  ],
+  exam:[
+    {q:"There is a lot of ___ on the internet.", o:["informations","information","an information"], a:1, e:"information 不可数，不加 s，也不加 a/an。"},
+    {q:"I bought ___ apple and ___ orange.", o:["a / an","an / an","an / a"], a:1, e:"apple 和 orange 都以元音音素开头，都用 an。"},
+    {q:"This bag is ___, not mine.", o:["her","hers","she"], a:1, e:"这里要名词性物主代词，hers = her bag。"},
+    {q:"I have ___ to tell you.", o:["important something","something important","some important things"], a:1, e:"形容词修饰不定代词要后置。"},
+    {q:"He speaks English ___.", o:["good","well","nice"], a:1, e:"修饰动词 speak 用副词 well。"},
+    {q:"We arrived ___ Beijing at noon.", o:["at","in","on"], a:1, e:"城市用 arrive in。"}
+  ]
+},
+{
+  id:"b2", no:2, title:"句子骨架", en:"Sentence Structure",
+  desc:"句子成分、五种句型、there be、否定、疑问、祈使与感叹——会造句从这里开始。",
+  items:[
+    {
+      id:"b08", lv:1, title:"句子成分", en:"Sentence Elements",
+      sum:"一个句子由七种成分搭成：主、谓、宾、定、状、补、表。找成分的关键是先找谓语动词。",
+      points:[
+        "谓语只能是动词，一个句子通常只有一个谓语（并列句除外）。",
+        "定语修饰名词，状语修饰动词或整个句子。",
+        "补语补充说明宾语或主语，表语跟在系动词后面说明主语。"
+      ],
+      ex:[["The tall boy in the blue shirt reads English every morning.","穿蓝衬衫的高个男孩每天早上读英语。（主语 the tall boy，状语 every morning）"],["They made him captain.","他们让他当队长。（captain 是宾补）"]],
+      trap:"一个简单句里不能再出现第二个谓语动词，多余的动词要用非谓语形式：The boy standing there is my brother.",
+      quiz:[
+        {q:"“She reads English every morning.”中 every morning 是什么成分？", o:["定语","状语","宾语"], a:1, e:"表示时间的成分修饰整个动作，是状语。"},
+        {q:"“They made him captain.”中 captain 是？", o:["宾语","表语","宾补"], a:2, e:"补充说明宾语 him 的身份，是宾语补足语。"}
+      ]
+    },
+    {
+      id:"b09", lv:1, title:"五种基本句型", en:"Five Sentence Patterns",
+      sum:"英语所有句子都能归到五种骨架里。认出骨架，才谈得上拆长句。",
+      points:[
+        "主 + 谓：Birds fly.",
+        "主 + 谓 + 宾：She bought a coffee.",
+        "主 + 谓 + 双宾：She bought me a coffee.",
+        "主 + 谓 + 宾 + 宾补：They elected him chairman.",
+        "主 + 系 + 表：The soup tastes good."
+      ],
+      ex:[["She bought me a coffee.","她给我买了一杯咖啡。（主谓双宾）"],["They elected him chairman.","他们选他当主席。（主谓宾补）"]],
+      trap:"be、look、taste、sound、become、seem 是系动词，后面接形容词表语，不接副词：“She looks happily”错了，应为 looks happy。",
+      quiz:[
+        {q:"“They elected him chairman.”属于哪种句型？", o:["主谓宾","主谓双宾","主谓宾补"], a:2, e:"chairman 补充说明宾语 him，是宾补。"},
+        {q:"“The soup tastes good.”属于哪种句型？", o:["主谓宾","主系表","主谓宾补"], a:1, e:"taste 是系动词，good 是表语。"}
+      ]
+    },
+    {
+      id:"b10", lv:1, title:"There be 句型", en:"There be Structure",
+      sum:"表示“某处存在某物”，结构是 There is/are + 名词 + 地点。它是“存在”，不是“拥有”。",
+      points:[
+        "单数或不可数用 There is，复数用 There are。",
+        "多个并列名词时遵循就近原则：There is a pen and two books.",
+        "There be 不能和 have 混用，也不能再接一个谓语动词。"
+      ],
+      ex:[["There are three books on the desk.","桌上有三本书。"],["There is a pen and two notebooks in my bag.","我包里有一支笔和两个本子。"]],
+      trap:"“There have many people in the park”是典型错误，应为 There are many people in the park。",
+      quiz:[
+        {q:"There ___ a lot of water in the bottle.", o:["are","is","have"], a:1, e:"water 不可数，用 is。"},
+        {q:"There ___ two pens and a book on the desk.", o:["is","are","has"], a:1, e:"就近原则，靠近谓语的是 two pens，用 are。"}
+      ]
+    },
+    {
+      id:"b11", lv:1, title:"否定句的构成", en:"Negation",
+      sum:"否定分两条路：有 be 或情态动词就在后面加 not；只有实义动词就请 do/does/did 帮忙。",
+      points:[
+        "be 动词、情态动词后直接加 not：is not、cannot、must not。",
+        "实义动词用 do/does/did + not + 动词原形：I do not like it.",
+        "no、nothing、nobody、never 本身是否定词，句中不再加 not。"
+      ],
+      ex:[["I do not like coffee.","我不喜欢咖啡。"],["He never tells lies.","他从不说谎。"]],
+      trap:"“I not like it”是错的，必须借助助动词：I don't like it。",
+      quiz:[
+        {q:"He ___ like coffee.", o:["doesn't","don't","isn't"], a:0, e:"实义动词、第三人称单数用 doesn't。"},
+        {q:"下面哪句正确？", o:["I not understand.","I don't understand.","I am not understand."], a:1, e:"实义动词否定用 don't + 原形。"}
+      ]
+    },
+    {
+      id:"b12", lv:1, title:"疑问句的构成", en:"Questions",
+      sum:"一般疑问句把助动词提到句首，特殊疑问句在它前面加一个疑问词。语序是唯一考点。",
+      points:[
+        "一般疑问句：be/情态/助动词提到主语前：Are you ready? / Do you like it?",
+        "特殊疑问句：疑问词 + 一般疑问句语序：Where do you live?",
+        "对主语提问时用陈述语序：Who called you?（不说 Who did call you?）"
+      ],
+      ex:[["Where do you live?","你住哪儿？"],["Who broke the window?","谁打坏了窗户？"]],
+      trap:"“Where you are going?”是错的，疑问句要倒装：Where are you going?",
+      quiz:[
+        {q:"___ does he live?", o:["Where","What","Who"], a:0, e:"问地点用 where，后接助动词 + 主语 + 动词。"},
+        {q:"对主语提问，哪句正确？", o:["Who did call you?","Who called you?","Who does called you?"], a:1, e:"主语提问用陈述语序，不加助动词。"}
+      ]
+    },
+    {
+      id:"b13", lv:1, title:"祈使句与感叹句", en:"Imperatives & Exclamations",
+      sum:"祈使句以动词原形开头，感叹句看中心词是名词还是形容词——这决定了用 What 还是 How。",
+      points:[
+        "祈使句以动词原形开头，主语 you 省略；否定用 Don't + 原形。",
+        "Let's + 动词原形表示建议，反义疑问用 shall we。",
+        "感叹句：What + 名词短语（What a beautiful day!）；How + 形容词/副词（How beautiful!）。"
+      ],
+      ex:[["Don't be late again.","别再迟到了。"],["What a beautiful day it is!","今天天气真好！"]],
+      trap:"What 后面必须跟名词短语，How 后面跟形容词或副词。What beautiful 是错的。",
+      quiz:[
+        {q:"___ interesting book it is!", o:["What an","How an","What a"], a:0, e:"中心词是名词 book，用 What，且 interesting 以元音音素开头用 an。"},
+        {q:"___ fast he runs!", o:["What","How","What a"], a:1, e:"中心词是副词 fast，用 How。"}
+      ]
+    }
+  ],
+  exam:[
+    {q:"“The soup tastes delicious.”属于哪种句型？", o:["主谓宾","主系表","主谓宾补"], a:1, e:"taste 是系动词，delicious 是表语。"},
+    {q:"There ___ two pens and a book on the desk.", o:["is","are","have"], a:1, e:"there be 就近原则，用 are。"},
+    {q:"He ___ like fish.", o:["not","doesn't","don't"], a:1, e:"第三人称单数实义动词，否定用 doesn't。"},
+    {q:"___ did you go last night?", o:["Where","What","Which"], a:0, e:"问地点用 where。"},
+    {q:"___ beautiful the flower is!", o:["What","How","What a"], a:1, e:"中心词是形容词，用 How。"},
+    {q:"___ late for class again.", o:["Don't be","Not be","Don't"], a:0, e:"祈使句否定用 Don't + 动词原形。"}
+  ]
+},
+{
+  id:"b3", no:3, title:"时态与动词", en:"Basic Tenses",
+  desc:"be 动词、四大基础时态、情态动词入门——英语句子的心脏。",
+  items:[
+    {
+      id:"b14", lv:1, title:"be 动词与主系表", en:"Be Verbs",
+      sum:"am / is / are 随主语变化，它既能作系动词，也能作助动词。两个身份别搞混。",
+      points:[
+        "I 用 am，he/she/it 和单数名词用 is，you/we/they 和复数用 are。",
+        "作系动词时后接表语（名词、形容词、介词短语）。",
+        "作助动词时构成进行时（is doing）和被动（is done）。"
+      ],
+      ex:[["She is a doctor.","她是医生。"],["They are working on it.","他们正在处理这件事。"]],
+      trap:"“I am agree”是错的，agree 本身是动词，直接说 I agree。",
+      quiz:[
+        {q:"She ___ a doctor.", o:["are","is","am"], a:1, e:"第三人称单数用 is。"},
+        {q:"下面哪句正确？", o:["I am agree with you.","I agree with you.","I am agreed with you."], a:1, e:"agree 是实义动词，不需要 be。"}
+      ]
+    },
+    {
+      id:"b15", lv:1, title:"一般现在时", en:"Present Simple",
+      sum:"一般现在时说的不是“现在这一刻”，而是习惯、事实和规律。它最常出现在从句里表将来。",
+      points:[
+        "表示习惯、客观事实、时刻表。",
+        "第三人称单数动词加 -s / -es。",
+        "时间和条件状语从句里，用一般现在时表将来。"
+      ],
+      ex:[["Water boils at 100 degrees Celsius.","水在一百摄氏度沸腾。"],["I will call you when I get home.","我到家就给你打电话。"]],
+      trap:"“I will tell him when he will come”是错的，从句用 comes——一个句子只留一个将来。",
+      quiz:[
+        {q:"I will call you as soon as I ___ home.", o:["get","will get","got"], a:0, e:"as soon as 引导时间状语从句，用一般现在表将来。"},
+        {q:"The train ___ at 7:30 every morning.", o:["leave","leaves","is leaving"], a:1, e:"按时刻表发生，主语第三人称单数。"}
+      ]
+    },
+    {
+      id:"b16", lv:1, title:"现在进行时", en:"Present Continuous",
+      sum:"am/is/are + doing，强调“此刻正在进行”或“现阶段暂时如此”。",
+      points:[
+        "结构 be + 现在分词，表示此刻正在发生。",
+        "也可以表示现阶段暂时的状态：I am living with my parents this month.",
+        "状态动词（know、like、belong、need、own）一般不用进行时。"
+      ],
+      ex:[["I am reading a book about grammar.","我正在读一本语法书。"],["She is staying with her sister this week.","这周她住在姐姐家。"]],
+      trap:"“I am knowing the answer”是错的，用 I know the answer。",
+      quiz:[
+        {q:"Look! The children ___ in the garden.", o:["play","are playing","played"], a:1, e:"Look 提示此刻正在发生，用现在进行时。"},
+        {q:"下面哪句正确？", o:["I am liking this song.","I like this song.","I am know the answer."], a:1, e:"like 和 know 是状态动词，不用进行时。"}
+      ]
+    },
+    {
+      id:"b17", lv:1, title:"一般过去时", en:"Past Simple",
+      sum:"过去某个时间发生并已经结束的动作。规则动词加 -ed，不规则动词必须单独背。",
+      points:[
+        "规则动词加 -ed；不规则动词单独记：go-went、see-saw、take-took、buy-bought。",
+        "常与 yesterday、last week、in 2019、two days ago 连用。",
+        "否定和疑问用 did + 动词原形。"
+      ],
+      ex:[["I went to the park yesterday.","我昨天去了公园。"],["She didn't call me last night.","她昨晚没给我打电话。"]],
+      trap:"“Did you went?”是错的，did 已经承担了过去时，后面用原形 go。",
+      quiz:[
+        {q:"I ___ to the park yesterday.", o:["go","went","have gone"], a:1, e:"yesterday 是明确过去时间，用一般过去时。"},
+        {q:"___ you see him last week?", o:["Did","Do","Have"], a:0, e:"过去的一般疑问句用 Did + 原形。"}
+      ]
+    },
+    {
+      id:"b18", lv:2, title:"一般将来时", en:"Future",
+      sum:"will 和 be going to 都能说将来，区别在于：这个决定是“现在临时下的”，还是“早有计划或有迹象”。",
+      points:[
+        "will + 动词原形：临时决定、承诺、判断。",
+        "be going to + 动词原形：已有计划，或有明显迹象。",
+        "现在进行时也可以表示已安排好的近期日程。"
+      ],
+      ex:[["Look at those clouds — it is going to rain.","看那些云，要下雨了。"],["I will help you with that.","我来帮你弄这个。"]],
+      trap:"看到迹象（乌云、脸色）用 be going to，不用 will；will 表示“我现在决定”。",
+      quiz:[
+        {q:"We ___ visit the museum next week.（早就计划好了）", o:["will","are going to","would"], a:1, e:"已有计划用 be going to。"},
+        {q:"Look at those dark clouds! It ___ rain.", o:["will","is going to","is raining"], a:1, e:"有明显迹象的预测用 be going to。"}
+      ]
+    },
+    {
+      id:"b19", lv:1, title:"情态动词入门", en:"Modal Verbs (Basics)",
+      sum:"can、may、must 只表达语气，后面永远跟动词原形，没有第三人称 -s，也没有 to。",
+      points:[
+        "can：能力、许可；may：许可、可能；must：必须、肯定推测。",
+        "后接动词原形，不随主语变化：He can swim，不是 He cans swim。",
+        "mustn't 是“禁止”，needn't / don't have to 是“不必”，两者完全不同。"
+      ],
+      ex:[["You must wear a helmet here.","这里必须戴头盔。"],["You needn't bring anything.","你什么都不用带。"]],
+      trap:"Must I...? 的否定回答用 needn't（不必），不能用 mustn't（禁止）。",
+      quiz:[
+        {q:"You ___ smoke here; it is a hospital.", o:["needn't","mustn't","can't help"], a:1, e:"医院里吸烟是“禁止”，用 mustn't。"},
+        {q:"— Must I finish it today? — No, you ___.", o:["mustn't","needn't","can't"], a:1, e:"对 must 的否定回答表示“不必”，用 needn't。"}
+      ]
+    }
+  ],
+  exam:[
+    {q:"She ___ to school by bus every day.", o:["go","goes","going"], a:1, e:"一般现在时，第三人称单数加 -es。"},
+    {q:"Look! The children ___ in the garden.", o:["play","are playing","played"], a:1, e:"此刻正在发生，用现在进行时。"},
+    {q:"I ___ my keys yesterday.", o:["lose","lost","have lost"], a:1, e:"yesterday 是明确过去时间，用一般过去时。"},
+    {q:"We ___ visit the museum next week.（早就计划好了）", o:["will","are going to","would"], a:1, e:"已有计划用 be going to。"},
+    {q:"You ___ smoke here; it is a hospital.", o:["needn't","mustn't","don't have to"], a:1, e:"禁止用 mustn't。"},
+    {q:"Water ___ at 100 degrees.", o:["boil","boils","is boiling"], a:1, e:"客观事实用一般现在时，主语单数。"}
+  ]
+},
+{
+  id:"b4", no:4, title:"连接与搭配", en:"Linking & Collocation",
+  desc:"并列连词、主谓一致、短语动词、介词搭配、时间表达——把句子连起来，把搭配记准。",
+  items:[
+    {
+      id:"b20", lv:2, title:"并列连词", en:"Coordinating Conjunctions",
+      sum:"and、but、or、so 连接两个平等的成分。它们管的是逻辑关系，不改变句子结构。",
+      points:[
+        "and 并列/顺承，but 转折，or 选择，so 结果，for 原因。",
+        "both...and 谓语用复数；either...or、neither...nor 遵循就近原则。",
+        "祈使句 + or/and + 陈述句：Hurry up, or you will be late."
+      ],
+      ex:[["Hurry up, or you will miss the bus.","快点，不然你会赶不上公交。"],["Neither he nor I am ready.","他和我都没准备好。"]],
+      trap:"although 和 but、because 和 so 都不能同时出现。中文里成对，英文里只能留一个。",
+      quiz:[
+        {q:"Hurry up, ___ you will be late.", o:["and","or","so"], a:1, e:"“否则”用 or 连接。"},
+        {q:"___ it was raining, they went out.", o:["Although","Although but","But although"], a:0, e:"although 引导让步从句，不能再加 but。"}
+      ]
+    },
+    {
+      id:"b21", lv:2, title:"主谓一致基础", en:"Subject-Verb Agreement",
+      sum:"先找真正的主语——它经常被一长串介词短语藏在前面。这是判断谓语单复数的唯一入口。",
+      points:[
+        "绕开 of / with / together with 等介词短语，主语在被修饰的名词上。",
+        "each / every / everyone / something 作主语，谓语用单数。",
+        "集合名词 family / team / class：强调整体用单数，强调成员用复数。"
+      ],
+      ex:[["Each of the rooms has its own bathroom.","每个房间都有独立卫生间。"],["The team is playing well this season.","这支球队本赛季打得不错。"]],
+      trap:"the number of + 复数名词 → 谓语单数（“……的数量”）；a number of + 复数名词 → 谓语复数（“许多”）。只差一个 the。",
+      quiz:[
+        {q:"The number of students in our school ___ increasing.", o:["are","is","were"], a:1, e:"主语是 the number，单数概念。"},
+        {q:"A number of students ___ waiting outside.", o:["is","are","was"], a:1, e:"a number of = 许多，谓语用复数。"}
+      ]
+    },
+    {
+      id:"b22", lv:2, title:"短语动词", en:"Phrasal Verbs",
+      sum:"动词 + 介词/副词，意思整体化，不能逐字翻译。代词作宾语时还要插到中间。",
+      points:[
+        "常见：look after 照顾、turn on 打开、give up 放弃、put off 推迟、run out of 用完、take care of 照料。",
+        "可分的短语动词，宾语是名词时可前可后：turn on the light / turn the light on。",
+        "宾语是代词时必须放中间：turn it on，不能说 turn on it。"
+      ],
+      ex:[["Please turn the light on.","请把灯打开。"],["She looks after her grandmother.","她照顾奶奶。"]],
+      trap:"“turn on it”是错的，代词宾语必须插在中间：turn it on。",
+      quiz:[
+        {q:"The music is too loud. Please ___.", o:["turn it down","turn down it","turn it off"], a:0, e:"代词宾语放中间：turn it down（调小）。"},
+        {q:"He ___ smoking three years ago.", o:["gave up","gave it up","gave up it"], a:0, e:"宾语是动名词短语时放在后面，不能拆开。"}
+      ]
+    },
+    {
+      id:"b23", lv:2, title:"介词搭配", en:"Prepositional Collocations",
+      sum:"介词搭配没有统一逻辑，只能成组记。而且介词后面永远接名词或动名词。",
+      points:[
+        "be good at / interested in / afraid of / proud of / full of / different from / similar to。",
+        "介词后面接名词、代词或动名词：good at playing chess。",
+        "同一个词搭配不同介词意思不同：good at（擅长）/ good for（有益）。"
+      ],
+      ex:[["She is good at playing chess.","她擅长下棋。"],["This city is different from what I expected.","这座城市和我想的不一样。"]],
+      trap:"介词后面不能用动词原形：good at play 是错的，应为 good at playing。",
+      quiz:[
+        {q:"She is good ___ playing chess.", o:["at","in","on"], a:0, e:"be good at 是固定搭配。"},
+        {q:"I am interested ___ learning Japanese.", o:["in","on","at"], a:0, e:"be interested in doing 是固定搭配。"}
+      ]
+    },
+    {
+      id:"b24", lv:2, title:"时间与日期表达", en:"Time & Dates",
+      sum:"英文日期顺序是“月 + 日 + 年”，介词则按“具体程度”选：at 时刻、on 某天、in 月年。",
+      points:[
+        "日期顺序：October 1st, 2026（美式）或 1 October 2026（英式），先说小的再说大的。",
+        "at 7 o'clock / on Monday / in July / in 2026。",
+        "某天的上午下午用 on：on Monday morning、on the morning of May 1st。"
+      ],
+      ex:[["The meeting is on the morning of May 1st.","会议在五月一日上午。"],["I was born in 1995.","我出生于 1995 年。"]],
+      trap:"“in Monday morning”是错的，具体某天的上午用 on。",
+      quiz:[
+        {q:"The meeting is ___ Monday morning.", o:["in","on","at"], a:1, e:"具体某天的上午用 on。"},
+        {q:"He was born ___ 1995.", o:["on","in","at"], a:1, e:"年份用 in。"}
+      ]
+    }
+  ],
+  exam:[
+    {q:"Hurry up, ___ you will be late.", o:["and","or","so"], a:1, e:"“否则”用 or。"},
+    {q:"Neither he nor I ___ ready.", o:["am","is","are"], a:0, e:"neither...nor 就近原则，靠近的是 I，用 am。"},
+    {q:"Please ___; the music is too loud.", o:["turn down it","turn it down","turn down"], a:1, e:"代词宾语放中间。"},
+    {q:"She is good ___ playing chess.", o:["at","in","on"], a:0, e:"be good at 固定搭配。"},
+    {q:"___ it was raining, they went out.", o:["Although","Although but","But"], a:0, e:"although 不能再加 but。"},
+    {q:"The meeting is ___ Monday morning.", o:["in","on","at"], a:1, e:"具体某天的上午用 on。"}
+  ]
+}
+];
+
+/* =========================================================
+   中级数据
+   ========================================================= */
+const U_I = [
+{
+  id:"i5", no:5, title:"完成时与进行时体系", en:"Perfect & Continuous",
+  desc:"现在完成、过去完成、过去进行、将来进行与将来完成——把时间轴补全。",
+  items:[
+    {
+      id:"i01", lv:2, title:"现在完成时", en:"Present Perfect",
+      sum:"过去的动作，跟现在还有关系：要么留下结果，要么一直持续到现在。",
+      points:[
+        "结构 have/has + 过去分词。",
+        "两类用法：已经完成的动作留下现在的结果；从过去持续到现在的状态。",
+        "标志词：already、yet、ever、never、just、so far、since + 时间点、for + 时间段。",
+        "have been to 去过（已回来）；have gone to 去了（还没回来）。"
+      ],
+      ex:[["I have worked here since 2020.","我从 2020 年起就在这里工作。"],["She has just finished the report.","她刚写完报告。"]],
+      trap:"现在完成时不能与明确的过去时间连用：I have seen him yesterday 是错的，应为 I saw him yesterday。",
+      quiz:[
+        {q:"I ___ in Shenzhen since 2018.", o:["live","have lived","lived"], a:1, e:"since + 起点表示持续到现在，用现在完成时。"},
+        {q:"She ___ to Japan twice.", o:["has been","has gone","went"], a:0, e:"twice 表示经历，人已回来，用 have/has been to。"}
+      ]
+    },
+    {
+      id:"i02", lv:2, title:"现在完成 vs 一般过去", en:"Perfect vs Past",
+      sum:"分界线只有一条：这个动作跟现在还有没有关系。有，用现在完成；已经翻篇，用一般过去。",
+      points:[
+        "现在完成：关注“现在的结果”，不关心动作何时发生。",
+        "一般过去：关注“过去某个时间发生了什么”，时间必须明确或双方都知道。",
+        "带 yesterday、last week、in 2019、ago 的句子只能用一般过去时。",
+        "问“你做过吗”用 Have you ever...？问“你什么时候做的”用 When did you...？"
+      ],
+      ex:[["I have lost my keys, so I cannot get in.","我把钥匙丢了，所以进不去。（现在的后果）"],["I lost my keys yesterday.","我昨天把钥匙丢了。（过去的事）"]],
+      trap:"“When have you arrived?”不成立，问具体时间必须用 When did you arrive?",
+      quiz:[
+        {q:"I ___ him at the airport last Friday.", o:["have met","met","have been meeting"], a:1, e:"last Friday 是明确过去时间，用一般过去时。"},
+        {q:"— ___ you ever ___ to Japan? — Yes, twice.", o:["Did / go","Have / been","Have / gone"], a:1, e:"问经历用 have been to，人已回来。"}
+      ]
+    },
+    {
+      id:"i03", lv:3, title:"过去完成时", en:"Past Perfect",
+      sum:"过去完成时是“过去的过去”：在两个过去动作里，先发生的那个用它。",
+      points:[
+        "结构 had + 过去分词，表示在某个过去时间点之前已经完成。",
+        "常见于 before、after、when、by the time 引导的复合句。",
+        "在间接引语中，主句过去时会把现在完成转为过去完成。"
+      ],
+      ex:[["When I arrived, the film had already started.","我到的时候电影已经开始了。"],["She had never seen the sea before that trip.","那次旅行之前她从没见过海。"]],
+      trap:"过去完成时需要一个“过去的参照点”，不能单独用来叙述一件过去的事。单个过去动作仍用一般过去时。",
+      quiz:[
+        {q:"By the time we got there, the meeting ___.", o:["has started","had started","starts"], a:1, e:"“过去的过去”，用过去完成时。"},
+        {q:"She told me she ___ the book twice.", o:["reads","has read","had read"], a:2, e:"主句过去时，从句的现在完成要退成过去完成。"}
+      ]
+    },
+    {
+      id:"i04", lv:2, title:"过去进行时", en:"Past Continuous",
+      sum:"was/were + doing，画出一个过去的背景画面，另一个动作往往在这时插进来。",
+      points:[
+        "表示过去某一时刻正在进行的动作。",
+        "常与 when / while 连用：while 后多接进行时，when 后多接一般过去时。",
+        "表示过去一段时间内反复发生的、带情绪的动作：He was always losing things."
+      ],
+      ex:[["They were arguing when I walked in.","我进去的时候他们正在争论。"],["While she was cooking, the phone rang.","她做饭时电话响了。"]],
+      trap:"过去进行时不能单独讲完一件事，它需要另一个动作或时间点作为参照，否则用一般过去时。",
+      quiz:[
+        {q:"I ___ TV when the power went off.", o:["watched","was watching","have watched"], a:1, e:"停电时正在看电视，用过去进行时作背景。"},
+        {q:"While she ___ dinner, someone knocked at the door.", o:["cooked","was cooking","has cooked"], a:1, e:"while 引出持续的动作，用进行时。"}
+      ]
+    },
+    {
+      id:"i05", lv:3, title:"将来进行与将来完成", en:"Future Continuous & Perfect",
+      sum:"will be doing 是“将来那一刻正在做”，will have done 是“到那时已经做完”。",
+      points:[
+        "将来进行：will be + doing，表示将来某时正在进行，也常用来礼貌地询问安排。",
+        "将来完成：will have + 过去分词，表示到将来某时已经完成。",
+        "常搭配 by then、by the end of this year、this time tomorrow。"
+      ],
+      ex:[["This time tomorrow we will be flying to Bangkok.","明天这个时候我们正在飞往曼谷。"],["By next June, I will have finished the course.","到明年六月，我就把这门课学完了。"]],
+      trap:"将来完成必须有一个“将来的截止点”，否则用一般将来时或现在完成时。",
+      quiz:[
+        {q:"This time tomorrow we ___ to Bangkok.", o:["fly","will be flying","have flown"], a:1, e:"将来某时正在进行，用将来进行时。"},
+        {q:"By the end of this year, he ___ here for ten years.", o:["will work","will have worked","works"], a:1, e:"到将来某时已持续，用将来完成时。"}
+      ]
+    },
+    {
+      id:"i06", lv:3, title:"时态综合辨析", en:"Tense Review",
+      sum:"判断时态只问两件事：动作发生在哪个时间？它跟“现在”或“另一个动作”是什么关系？",
+      points:[
+        "先定时间坐标（现在/过去/将来），再定状态（一般/进行/完成/完成进行）。",
+        "看到 for/since 想完成时；看到 now/look 想进行时；看到 yesterday/ago 想过去时。",
+        "从句里的时态受主句牵制：主将从现、主过从过。"
+      ],
+      ex:[["I have been reading this book for a week and I am still on page 20.","这本书我读了一周，还在第二十页。（完成进行：持续且未结束）"],["He had been waiting for two hours before she showed up.","她出现之前他已经等了两个小时。"]],
+      trap:"现在完成进行（have been doing）强调“一直在做且可能继续”，现在完成（have done）强调“已经完成”，不要混用。",
+      quiz:[
+        {q:"I ___ this book for a week and I am still on page 20.", o:["read","have been reading","had read"], a:1, e:"持续且未结束，用现在完成进行时。"},
+        {q:"He ___ for two hours before she showed up.", o:["waited","had been waiting","has waited"], a:1, e:"过去的过去并持续，用过去完成进行时。"}
+      ]
+    }
+  ],
+  exam:[
+    {q:"I ___ here since 2015.", o:["work","have worked","worked"], a:1, e:"since + 起点，用现在完成时。"},
+    {q:"When I got home, my mother ___ dinner.", o:["cooks","was cooking","has cooked"], a:1, e:"到家那一刻正在做饭，用过去进行时。"},
+    {q:"By the time he arrived, the train ___.", o:["left","had left","has left"], a:1, e:"“过去的过去”，用过去完成时。"},
+    {q:"— Have you ever ___ to Beijing? — Yes, three times.", o:["gone","been","went"], a:1, e:"问经历用 have been to。"},
+    {q:"This time next week, I ___ on a beach.", o:["lie","will be lying","have lain"], a:1, e:"将来某时正在进行，用将来进行时。"},
+    {q:"I ___ my keys yesterday, so I could not get in.", o:["have lost","lost","had lost"], a:1, e:"yesterday 是明确过去时间，用一般过去时。"}
+  ]
+},
+{
+  id:"i6", no:6, title:"语态与情态", en:"Voice & Modals",
+  desc:"被动语态的各种时态形态，情态动词表推测与虚拟，以及使役、感官动词的特殊结构。",
+  items:[
+    {
+      id:"i07", lv:2, title:"被动语态基础", en:"Passive Voice",
+      sum:"被动 = be + 过去分词，时态全部由 be 承担。用不用被动，取决于“执行者重不重要”。",
+      points:[
+        "结构 be + 过去分词；执行者由 by 引出，不重要时省略。",
+        "只有及物动词能变被动：happen、occur、take place、break out、belong to 都没有被动。",
+        "常见于客观叙述、正式写作和不知道执行者的场合。"
+      ],
+      ex:[["English is spoken in many countries.","很多国家说英语。"],["The building was designed by a local architect.","这栋楼由一位本地建筑师设计。"]],
+      trap:"“The accident was happened”是错的，happen 是不及物动词：The accident happened.",
+      quiz:[
+        {q:"下面哪句正确？", o:["The meeting was taken place yesterday.","The meeting took place yesterday.","The meeting was took place yesterday."], a:1, e:"take place 没有被动形式。"},
+        {q:"The bridge ___ in 1990.", o:["built","was built","has built"], a:1, e:"桥是被建的，用过去时的被动语态。"}
+      ]
+    },
+    {
+      id:"i08", lv:3, title:"各时态的被动形式", en:"Passive in All Tenses",
+      sum:"被动的时态变化全部体现在 be 上，过去分词永远不变。这是最容易写错的地方。",
+      points:[
+        "一般现在 is done / 一般过去 was done / 一般将来 will be done。",
+        "进行时 be being done / 完成时 have been done。",
+        "情态动词 must be done / should have been done。"
+      ],
+      ex:[["The report has been finished.","报告已经写完了。"],["The road is being repaired.","这条路正在维修。"]],
+      trap:"“has been finished”不能写成“has finished”，后者是主动；进行时的被动是 is being done，不是 is been done。",
+      quiz:[
+        {q:"The road ___ at the moment, so take another route.", o:["is repairing","is being repaired","has repaired"], a:1, e:"正在被修，用进行时被动 is being done。"},
+        {q:"The problem ___ by the team already.", o:["has solved","has been solved","is solving"], a:1, e:"已经解决，用完成时被动 have/has been done。"}
+      ]
+    },
+    {
+      id:"i09", lv:2, title:"情态动词表推测", en:"Modals of Deduction",
+      sum:"推测的确定程度从高到低是：must > may/might/could > can't。看证据，选词。",
+      points:[
+        "对现在的推测：must be（一定）、may/might be（可能）、can't be（不可能）。",
+        "对过去的推测：must have done、might have done、can't have done。",
+        "must 表推测只用于肯定句，否定和疑问用 can't / can。"
+      ],
+      ex:[["He must be at home; the lights are on.","他一定在家，灯亮着。"],["She can't have finished so fast.","她不可能这么快就做完。"]],
+      trap:"must 表推测时否定要用 can't：He can't be at home，而不是 mustn't be at home。",
+      quiz:[
+        {q:"He ___ be at home; the lights are off.", o:["must","can't","needn't"], a:1, e:"灯关着，说明不可能在家，用 can't。"},
+        {q:"She ___ have missed the bus; she left an hour early.", o:["must","can't","should"], a:1, e:"提前一小时出发，不可能错过，用 can't have done。"}
+      ]
+    },
+    {
+      id:"i10", lv:3, title:"should have done 结构", en:"Modal + Perfect",
+      sum:"情态动词 + have done 说的是“对过去的评价”：本该如何、本不必、可能已经。",
+      points:[
+        "should have done：本该做而没做（后悔、批评）。",
+        "needn't have done：本来不必做却做了。",
+        "could have done：本来能够做到；might have done：本来可能发生。",
+        "must have done：对过去的肯定推测。"
+      ],
+      ex:[["You should have told me earlier.","你本该早点告诉我。"],["You needn't have bought so much food.","你本不必买这么多吃的。"]],
+      trap:"needn't have done 是“做了但没必要”；didn't need to do 是“没必要所以没做”。两者结果相反。",
+      quiz:[
+        {q:"You ___ me earlier; I could have helped.", o:["should tell","should have told","must tell"], a:1, e:"本该做而没做，用 should have done。"},
+        {q:"The fridge is full. You ___ so much food.", o:["needn't buy","needn't have bought","mustn't buy"], a:1, e:"已经买了但没必要，用 needn't have done。"}
+      ]
+    },
+    {
+      id:"i11", lv:3, title:"使役与感官动词", en:"Causative & Perception Verbs",
+      sum:"make/let/have + 宾语 + 动词原形；see/hear/watch + 宾语 + do（全过程）或 doing（正在发生）。",
+      points:[
+        "make / let / have + 宾语 + 动词原形：make him cry、let me go、have him wait。",
+        "get + 宾语 + to do：get him to wait（注意 get 要带 to）。",
+        "感官动词 see/hear/watch/notice + 宾语 + do（看到全过程）或 doing（看到正在进行）。",
+        "变为被动时，make/see/hear 后面的 to 要还原：He was made to work late."
+      ],
+      ex:[["She made me wait for an hour.","她让我等了一小时。"],["I saw him crossing the street.","我看见他正在过马路。"]],
+      trap:"被动语态里 make/see/hear 后的不定式必须带 to：He was seen to leave，不能说 was seen leave。",
+      quiz:[
+        {q:"She made me ___ for an hour.", o:["wait","to wait","waiting"], a:0, e:"make + 宾语 + 动词原形，不带 to。"},
+        {q:"I saw him ___ the street when the light turned red.", o:["cross","crossing","to cross"], a:1, e:"看见正在进行的动作，用 doing。"}
+      ]
+    }
+  ],
+  exam:[
+    {q:"The bridge ___ in 1990.", o:["built","was built","has built"], a:1, e:"被动 + 过去时间，用 was built。"},
+    {q:"The road ___ at the moment.", o:["is repairing","is being repaired","has repaired"], a:1, e:"进行时被动 is being done。"},
+    {q:"He ___ be at home; the lights are off.", o:["must","can't","needn't"], a:1, e:"否定推测用 can't。"},
+    {q:"You ___ me earlier; I could have helped.", o:["should tell","should have told","must tell"], a:1, e:"should have done 表“本该做而没做”。"},
+    {q:"She made me ___ for an hour.", o:["wait","to wait","waiting"], a:0, e:"make + 宾语 + 原形。"},
+    {q:"The problem ___ already.", o:["has solved","has been solved","is solving"], a:1, e:"完成时被动 has been done。"}
+  ]
+},
+{
+  id:"i7", no:7, title:"非谓语动词", en:"Non-finite Verbs",
+  desc:"动名词、不定式、分词——一个句子里除了谓语，其他动词都要变形状。",
+  items:[
+    {
+      id:"i12", lv:3, title:"动名词 vs 不定式", en:"Gerund vs Infinitive",
+      sum:"动词后面接 doing 还是 to do，有的只是习惯，有的意思完全相反。后者才是考点。",
+      points:[
+        "介词后一定用动名词：good at doing、instead of doing、look forward to doing。",
+        "want / decide / hope / plan / refuse / manage / afford 后接 to do。",
+        "stop / remember / forget / try / go on 后接 doing 与 to do 意思不同：stop doing 停止做，stop to do 停下来去做。"
+      ],
+      ex:[["I stopped smoking last year.","我去年戒烟了。"],["He stopped to check the map.","他停下来看地图。"]],
+      trap:"remember doing 是“记得做过”，remember to do 是“记得要做”，时态方向完全相反。",
+      quiz:[
+        {q:"I stopped ___ last year, and I feel much healthier.", o:["to smoke","smoking","smoke"], a:1, e:"戒烟是 stop smoking。"},
+        {q:"Remember ___ the door when you leave.", o:["locking","to lock","lock"], a:1, e:"记得“要去做”某事，用 remember to do。"}
+      ]
+    },
+    {
+      id:"i13", lv:2, title:"不定式作目的与结果", en:"Infinitive of Purpose",
+      sum:"to do 最常用的功能是说明“为什么做”和“结果如何”。",
+      points:[
+        "作目的状语：I went out to buy milk.（= in order to buy milk）",
+        "only to do 表示出乎意料的结果：He hurried to the station, only to find the train had left.",
+        "too...to do 表示“太……以致不能”，enough to do 表示“足以”。"
+      ],
+      ex:[["She got up early to catch the first train.","她早起是为了赶第一班车。"],["He is old enough to drive.","他到了可以开车的年龄。"]],
+      trap:"too...to 本身含否定意义，不要再加 not：He is too young to go，不是 too young not to go。",
+      quiz:[
+        {q:"She got up early ___ the first train.", o:["catch","to catch","catching"], a:1, e:"不定式作目的状语。"},
+        {q:"He hurried to the station, only ___ the train had left.", o:["finding","to find","find"], a:1, e:"only to do 表示出乎意料的结果。"}
+      ]
+    },
+    {
+      id:"i14", lv:2, title:"分词作定语", en:"Participles as Modifiers",
+      sum:"现在分词主动、进行；过去分词被动、完成。选哪个，看名词和动作谁主动谁被动。",
+      points:[
+        "单个分词前置：a falling leaf（正在落的叶子）、a fallen leaf（落下的叶子）。",
+        "分词短语后置：the man standing by the door、the book written by him。",
+        "表示用途或功能的名词常用动名词：a swimming pool、a waiting room。"
+      ],
+      ex:[["The man standing by the door is my uncle.","站在门口的那个人是我叔叔。"],["This is a book written for beginners.","这是一本为初学者写的书。"]],
+      trap:"修饰人时，-ing 表示“让人……的”，-ed 表示“感到……的”：an interesting book / an interested reader。",
+      quiz:[
+        {q:"The girl ___ under the tree is my sister.", o:["sits","sitting","sat"], a:1, e:"girl 主动“坐”，用现在分词作后置定语。"},
+        {q:"I was ___ by the news.", o:["shocking","shocked","shock"], a:1, e:"人被震惊，用 -ed 形式。"}
+      ]
+    },
+    {
+      id:"i15", lv:3, title:"分词作状语", en:"Participles as Adverbials",
+      sum:"分词短语作状语时，它的逻辑主语必须和主句主语一致——否则就是病句。",
+      points:[
+        "现在分词表主动、进行，可作时间、原因、条件、伴随状语。",
+        "过去分词表被动、完成：Encouraged by the result, they kept going.",
+        "完成式 having done 表示动作先于主句发生。"
+      ],
+      ex:[["Walking down the street, I met an old friend.","走在街上时，我遇到一位老朋友。"],["Having finished the report, she went home.","写完报告后，她回家了。"]],
+      trap:"“Walking down the street, the trees were beautiful”是悬垂分词——走路的是人不是树。",
+      quiz:[
+        {q:"___ by the news, she could not say a word.", o:["Shocking","Shocked","To shock"], a:1, e:"她是被震惊的，用过去分词。"},
+        {q:"___ the work, he went out for a walk.", o:["Finishing","Having finished","Finished"], a:1, e:"先完成再出门，用完成式 having done。"}
+      ]
+    },
+    {
+      id:"i16", lv:3, title:"非谓语的被动与完成式", en:"Passive & Perfect Non-finite",
+      sum:"非谓语也有语态和时态：to be done、being done、having been done。它们在句子里替代了从句。",
+      points:[
+        "不定式的被动：to be done（将被做）、to have been done（已被做）。",
+        "动名词的被动：being done。",
+        "分词的被动完成：having been done。",
+        "这些形式的共同作用是：把原本的从句压缩成一个短语，让句子更紧凑。"
+      ],
+      ex:[["The work is said to have been finished.","据说这项工作已经完成。"],["He hates being told what to do.","他讨厌被人指使。"]],
+      trap:"非谓语没有自己的主语，所以不能像从句那样独立表达完整意思；主语必须由主句提供。",
+      quiz:[
+        {q:"He hates ___ what to do.", o:["telling","being told","to tell"], a:1, e:"他被别人告知，用动名词的被动形式。"},
+        {q:"The building is said ___ a hundred years ago.", o:["to build","to have been built","building"], a:1, e:"楼是被建的，且发生在过去，用 to have been done。"}
+      ]
+    },
+    {
+      id:"i17", lv:3, title:"to 是介词的固定短语", en:"To as a Preposition",
+      sum:"有些短语里的 to 不是不定式符号，而是介词，后面必须接名词或动名词。这类短语必须背。",
+      points:[
+        "look forward to doing 期待；be used to doing 习惯于；pay attention to doing 注意。",
+        "devote oneself to doing 致力于；object to doing 反对；in addition to doing 除……之外。",
+        "判断方法：to 后面能不能换成名词？能，就是介词。"
+      ],
+      ex:[["I am looking forward to hearing from you.","期待收到你的回信。"],["She is used to working late.","她习惯了加班。"]],
+      trap:"be used to doing 是“习惯于”，used to do 是“过去常常”，be used to do 是“被用来做”，三种结构意思完全不同。",
+      quiz:[
+        {q:"I am looking forward to ___ from you.", o:["hear","hearing","heard"], a:1, e:"look forward to 的 to 是介词，接动名词。"},
+        {q:"She is used to ___ up early.", o:["get","getting","got"], a:1, e:"be used to doing 表示习惯。"}
+      ]
+    }
+  ],
+  exam:[
+    {q:"Remember ___ the door when you leave.", o:["locking","to lock","lock"], a:1, e:"remember to do 是“记得要做”。"},
+    {q:"She got up early ___ the first train.", o:["catch","to catch","catching"], a:1, e:"不定式作目的状语。"},
+    {q:"The man ___ by the door is my uncle.", o:["stand","standing","stood"], a:1, e:"主动、进行，用现在分词。"},
+    {q:"___ the work, he went out.", o:["Finishing","Having finished","Finished"], a:1, e:"动作先发生，用完成式。"},
+    {q:"He hates ___ what to do.", o:["telling","being told","to tell"], a:1, e:"动名词被动式 being done。"},
+    {q:"I am looking forward to ___ you.", o:["see","seeing","saw"], a:1, e:"to 是介词，接动名词。"}
+  ]
+},
+{
+  id:"i8", no:8, title:"从句入门", en:"Clauses",
+  desc:"宾语从句、定语从句、状语从句、主语从句和间接引语——从句的语序和引导词是全部考点。",
+  items:[
+    {
+      id:"i18", lv:3, title:"宾语从句", en:"Object Clauses",
+      sum:"从句当宾语用，最重要的是语序：无论原句是不是疑问句，从句一律用陈述语序。",
+      points:[
+        "引导词：that（可省略）、whether/if（是否）、who/what/where/when/how。",
+        "从句用陈述语序：I don't know where he lives.",
+        "主句过去时，从句时态相应过去化；客观真理除外。"
+      ],
+      ex:[["I do not know where he lives.","我不知道他住哪儿。"],["She asked whether I had finished.","她问我是否做完了。"]],
+      trap:"“I don't know where is he”是错的，从句用陈述语序 where he is。",
+      quiz:[
+        {q:"I do not know ___.", o:["where does he live","where he lives","where he live"], a:1, e:"宾语从句用陈述语序。"},
+        {q:"She asked me ___ I had finished.", o:["that","whether","what"], a:1, e:"“是否”用 whether/if。"}
+      ]
+    },
+    {
+      id:"i19", lv:3, title:"定语从句：关系代词", en:"Relative Pronouns",
+      sum:"定语从句跟在名词后面修饰它。选关系词看两件事：指人还是指物，从句里缺什么成分。",
+      points:[
+        "who/whom 指人，which 指物，that 指人或物，whose 表所属。",
+        "关系代词在从句中作主语或宾语；作宾语时可以省略。",
+        "先行词被 all、only、序数词、最高级修饰时，通常用 that。",
+        "非限制性定语从句用逗号隔开，不能用 that。"
+      ],
+      ex:[["The book that you lent me is excellent.","你借我的那本书非常好。"],["He passed the exam, which surprised everyone.","他通过了考试，这让所有人意外。"]],
+      trap:"“This is the best film which I have ever seen”不自然，先行词有最高级修饰时用 that：the best film that I have ever seen。",
+      quiz:[
+        {q:"This is the best film ___ I have ever seen.", o:["which","that","what"], a:1, e:"先行词被最高级修饰，用 that。"},
+        {q:"He passed the exam, ___ surprised everyone.", o:["that","which","what"], a:1, e:"非限制性定语从句指代整句话，用 which。"}
+      ]
+    },
+    {
+      id:"i20", lv:3, title:"定语从句：关系副词", en:"Relative Adverbs",
+      sum:"先行词是地点、时间、原因，不代表一定用 where/when/why——要看从句里缺不缺成分。",
+      points:[
+        "where 表地点、when 表时间、why 表原因，它们在从句中作状语。",
+        "从句缺主语或宾语时，要用 which/that，而不是关系副词。",
+        "介词 + which/whom 是正式用法：the city in which I was born。"
+      ],
+      ex:[["This is the town where I grew up.","这就是我长大的小镇。"],["I still remember the day when we first met.","我还记得我们第一次见面的那天。"]],
+      trap:"“the town where I visited”是错的，visited 缺宾语，应用 the town that/which I visited。",
+      quiz:[
+        {q:"This is the town ___ I grew up.", o:["which","where","that"], a:1, e:"grow up 不及物，从句缺地点状语，用 where。"},
+        {q:"This is the town ___ I visited last year.", o:["where","which","when"], a:1, e:"visited 缺宾语，用 which。"}
+      ]
+    },
+    {
+      id:"i21", lv:2, title:"状语从句：时间与条件", en:"Time & Condition",
+      sum:"时间、条件状语从句最重要的一条：主句将来，从句用一般现在（主将从现）。",
+      points:[
+        "引导词：when、while、as、before、after、until、as soon as、since。",
+        "条件：if、unless（= if not）、as long as、in case。",
+        "主将从现：I will call you when I arrive.",
+        "while 后多接进行时，表示“在……期间”。"
+      ],
+      ex:[["As soon as he arrives, we will start.","他一到我们就开始。"],["Unless you hurry, you will miss the train.","除非你快点，否则赶不上车。"]],
+      trap:"unless 本身含否定，从句里不能再加 not：unless you don't hurry 是错的。",
+      quiz:[
+        {q:"___ you hurry, you will miss the train.", o:["If","Unless","Although"], a:1, e:"“除非”用 unless。"},
+        {q:"I will call you when I ___ there.", o:["get","will get","got"], a:0, e:"主将从现。"}
+      ]
+    },
+    {
+      id:"i22", lv:2, title:"状语从句：原因、让步与结果", en:"Cause, Concession, Result",
+      sum:"原因、让步、结果三类从句，考的是连词选择和“不能重复表达”的规则。",
+      points:[
+        "原因：because（最强）、since（既然）、as（由于）、now that。",
+        "让步：although / though / even though / even if / no matter how。",
+        "结果：so + 形容词/副词 + that；such + 名词短语 + that。",
+        "目的：so that / in order that + 从句。"
+      ],
+      ex:[["Although it was raining, they went out.","虽然下雨，他们还是出门了。"],["He spoke so fast that nobody understood him.","他说得太快，没人听懂。"]],
+      trap:"because 与 so、although 与 but 都不能同时出现；中文习惯成对，英文只能留一个。",
+      quiz:[
+        {q:"He spoke ___ fast that nobody understood him.", o:["such","so","very"], a:1, e:"so 修饰形容词/副词。"},
+        {q:"___ hard he tried, he could not open the door.", o:["However","No matter how","Whatever"], a:1, e:"no matter how + 形容词/副词 + 主语 + 谓语，引导让步。"}
+      ]
+    },
+    {
+      id:"i23", lv:3, title:"直接引语变间接引语", en:"Reported Speech",
+      sum:"转述别人的话，要改三样东西：人称、时态、时间和地点。",
+      points:[
+        "人称随转述者调整：\"I am tired\" → He said he was tired.",
+        "主句过去时，从句时态后退一步：is→was，will→would，have done→had done。",
+        "时间和地点词调整：today→that day，tomorrow→the next day，here→there，this→that。",
+        "转述疑问句用陈述语序：He asked where I lived."
+      ],
+      ex:[["She said she would call me the next day.","她说第二天会给我打电话。"],["He asked me where I was going.","他问我要去哪儿。"]],
+      trap:"转述疑问句时不能再保留问号或疑问语序：He asked where I lived，不是 where did I live。",
+      quiz:[
+        {q:"He said, \"I will come tomorrow.\" → He said he ___ come ___.", o:["will / tomorrow","would / the next day","would / tomorrow"], a:1, e:"时态后退，时间词也调整。"},
+        {q:"She asked me ___.", o:["where did I live","where I lived","where do I live"], a:1, e:"转述疑问句用陈述语序，时态后退。"}
+      ]
+    },
+    {
+      id:"i24", lv:3, title:"主语从句与形式主语 it", en:"Subject Clauses",
+      sum:"从句当主语时句子会头重脚轻，英语的办法是用 it 占位，把从句挪到后面。",
+      points:[
+        "that 引导主语从句时不能省略：That he lied is clear.",
+        "常用 it 作形式主语：It is important that...、It seems that...、It is said that...",
+        "whether 可以引导主语从句，if 不可以放在句首。",
+        "主语从句谓语用单数。"
+      ],
+      ex:[["It is important that everyone be present.","每个人都到场很重要。"],["Whether he agrees is still unclear.","他是否同意还不清楚。"]],
+      trap:"“If he will come is unknown”是错的，句首的主语从句只能用 whether。",
+      quiz:[
+        {q:"___ he will come is still unknown.", o:["That","Whether","If"], a:1, e:"句首主语从句表“是否”只能用 whether。"},
+        {q:"___ is said that the company will close.", o:["It","That","This"], a:0, e:"形式主语用 it。"}
+      ]
+    }
+  ],
+  exam:[
+    {q:"I do not know ___.", o:["where does he live","where he lives","where he live"], a:1, e:"宾语从句用陈述语序。"},
+    {q:"This is the town ___ I grew up.", o:["which","where","that"], a:1, e:"从句缺地点状语，用 where。"},
+    {q:"This is the best film ___ I have ever seen.", o:["which","that","what"], a:1, e:"先行词有最高级修饰，用 that。"},
+    {q:"I will call you when I ___ there.", o:["get","will get","got"], a:0, e:"主将从现。"},
+    {q:"He spoke ___ fast that nobody understood him.", o:["such","so","very"], a:1, e:"so + 副词 + that。"},
+    {q:"___ he will come is still unknown.", o:["That","Whether","If"], a:1, e:"主语从句表“是否”用 whether。"}
+  ]
+}
+];
+
+/* =========================================================
+   高级数据
+   ========================================================= */
+const U_A = [
+{
+  id:"a9", no:9, title:"虚拟与特殊句式", en:"Subjunctive & Special Structures",
+  desc:"虚拟语气、倒装、强调句、省略与替代——高级写作的四个抓手。",
+  items:[
+    {
+      id:"a01", lv:3, title:"虚拟条件句", en:"Conditional Subjunctive",
+      sum:"虚拟说的是“跟事实相反”。三种时间，三套公式，记住就不会错。",
+      points:[
+        "与现在相反：if + 过去式（be 用 were），主句 would/could + 动词原形。",
+        "与过去相反：if + had done，主句 would have done。",
+        "与将来相反：if + were to do / should do，主句 would do。",
+        "if 可省略并倒装：Were I you...、Had he known..."
+      ],
+      ex:[["If I were you, I would take the offer.","如果我是你，我会接下这个机会。"],["Had she left earlier, she would have caught the train.","她要是早点走，就赶上那班车了。"]],
+      trap:"if 从句里不能用 would：If I would be you 是错的，应为 If I were you。",
+      quiz:[
+        {q:"If I ___ you, I would take the offer.", o:["am","were","had been"], a:1, e:"与现在相反，be 用 were。"},
+        {q:"___ she left earlier, she would have caught the train.", o:["If","Had","Were"], a:1, e:"省略 if 后倒装：Had she left = If she had left。"}
+      ]
+    },
+    {
+      id:"a02", lv:3, title:"wish / if only / as if", en:"Wish & Unreal",
+      sum:"wish 后面接的都是“实现不了或没实现”的事，所以时态要往过去退。",
+      points:[
+        "wish + 过去式：对现在的遗憾（I wish I knew）。",
+        "wish + had done：对过去的遗憾（I wish I had studied harder）。",
+        "if only 与 wish 同义，语气更强。",
+        "as if / as though 后用虚拟，表示与事实不符。"
+      ],
+      ex:[["I wish I knew the answer.","真希望我知道答案。"],["He talks as if he had been there.","他说得好像他去过一样。"]],
+      trap:"wish 后面不用一般现在时：I wish I know 是错的，用 knew。",
+      quiz:[
+        {q:"I wish I ___ the answer.", o:["know","knew","have known"], a:1, e:"对现在的遗憾用过去式。"},
+        {q:"I wish I ___ harder last year.", o:["study","studied","had studied"], a:2, e:"对过去的遗憾用 had done。"}
+      ]
+    },
+    {
+      id:"a03", lv:3, title:"建议与命令类虚拟", en:"Mandative Subjunctive",
+      sum:"表示建议、要求、命令的动词后面，从句用 (should) + 动词原形，而且不随人称变化。",
+      points:[
+        "动词：suggest / insist / demand / require / recommend / propose / order。",
+        "名词和形容词同源：It is important / necessary / essential that...；the suggestion that...",
+        "从句一律用动词原形，第三人称也不加 -s，should 可省略。"
+      ],
+      ex:[["The doctor suggested that he stop smoking.","医生建议他戒烟。"],["It is essential that everyone be informed.","所有人都被告知是必要的。"]],
+      trap:"suggest 表示“暗示、表明”时不用虚拟：His smile suggested that he was happy.",
+      quiz:[
+        {q:"The doctor suggested that he ___ smoking.", o:["stops","stop","stopped"], a:1, e:"suggest 表建议，从句用动词原形。"},
+        {q:"It is necessary that the report ___ by Friday.", o:["is finished","be finished","will finish"], a:1, e:"necessary that 后用 (should) be done。"}
+      ]
+    },
+    {
+      id:"a04", lv:3, title:"倒装", en:"Inversion",
+      sum:"把该在后面的成分提到前面，是为了强调。否定词置首和 only 置首，是两条最常考的规则。",
+      points:[
+        "否定/半否定词置句首，主句部分倒装：Never have I...、Not only...but also、Hardly...when、No sooner...than。",
+        "only + 状语置句首，主句倒装：Only then did I realize...",
+        "so / neither 表示“也是/也不是”：So do I. / Neither did he.",
+        "地点状语置句首且主语是名词时，完全倒装：On the hill stands a temple."
+      ],
+      ex:[["Never have I seen such a beautiful view.","我从没见过这么美的景色。"],["Only then did I realize the mistake.","直到那时我才意识到错误。"]],
+      trap:"倒装只倒主句，不倒从句：Only when he arrived did we start，不是 did he arrive。",
+      quiz:[
+        {q:"Never ___ such a beautiful view.", o:["I have seen","have I seen","I saw"], a:1, e:"never 置句首，主句部分倒装。"},
+        {q:"Only when he arrived ___ the meeting.", o:["we started","did we start","we did start"], a:1, e:"only + 状语从句置首，主句倒装。"}
+      ]
+    },
+    {
+      id:"a05", lv:3, title:"强调句", en:"Cleft Sentences",
+      sum:"It is/was + 被强调部分 + that/who + 其余部分。判断方法：去掉这个框架，剩下仍是完整句子。",
+      points:[
+        "可以强调主语、宾语、状语，但不能强调谓语动词。",
+        "强调人时可用 who，其他一律用 that。",
+        "谓语强调用助动词 do：I do like it. / He did call you.",
+        "What 引导的强调：What I need is a break."
+      ],
+      ex:[["It was in 2019 that we first met.","我们第一次见面是在 2019 年。"],["What I need is a break.","我需要的是一次休息。"]],
+      trap:"强调时间状语用 that，不用 when：It was in 2019 that we met。",
+      quiz:[
+        {q:"It was in 2019 ___ we first met.", o:["when","that","which"], a:1, e:"强调句固定用 that。"},
+        {q:"___ I need is a break.", o:["That","What","Which"], a:1, e:"what 引导主语从句并作 need 的宾语。"}
+      ]
+    },
+    {
+      id:"a06", lv:2, title:"省略与替代", en:"Ellipsis & Substitution",
+      sum:"英语不喜欢重复。能省就省，不能省就用 so / do / one 替代。",
+      points:[
+        "so do I / neither do I：表示“我也一样/我也不”，助动词要与前句一致。",
+        "so + 助动词 + 主语 表示“确实如此”（附和）；so + 主语 + 助动词 表示“的确”（确认）。",
+        "用 one / ones 替代前面出现过的名词：I like the red one.",
+        "状语从句中主语与主句一致且含 be 时，可省略主语和 be：When (he was) young, he... "
+      ],
+      ex:[["— I like coffee. — So do I.","— 我喜欢咖啡。— 我也是。"],["— He is late. — So he is.","— 他迟到了。— 确实。"],["I do not like it, and neither does she.","我不喜欢，她也不喜欢。"]],
+      trap:"“So I do”和“So do I”意思相反：前者是“确实如此”，后者是“我也是”。",
+      quiz:[
+        {q:"— I have finished. — ___", o:["So have I.","So I have.","Neither have I."], a:0, e:"表示“我也一样”，用 so + 助动词 + 主语。"},
+        {q:"He does not smoke, and ___ his brother.", o:["so does","neither does","so is"], a:1, e:"否定的一致用 neither + 助动词 + 主语。"}
+      ]
+    }
+  ],
+  exam:[
+    {q:"If I ___ you, I would apologize.", o:["am","were","had been"], a:1, e:"与现在相反，be 用 were。"},
+    {q:"I wish I ___ more time yesterday.", o:["have","had","had had"], a:2, e:"对过去的遗憾用 had done。"},
+    {q:"The manager insisted that the report ___ today.", o:["is finished","be finished","will finish"], a:1, e:"insist 表要求，从句用 (should) be done。"},
+    {q:"Never ___ such a thing before.", o:["I have seen","have I seen","I saw"], a:1, e:"never 置首，主句倒装。"},
+    {q:"It was in 2019 ___ we first met.", o:["when","that","which"], a:1, e:"强调句用 that。"},
+    {q:"— I enjoy hiking. — ___", o:["So do I.","So I do.","Neither do I."], a:0, e:"表示“我也是”，用 so + 助动词 + 主语。"}
+  ]
+},
+{
+  id:"a10", no:10, title:"精细语法", en:"Fine Points",
+  desc:"比较结构、倍数、冠词进阶、代词指代、平行结构与修饰语位置——写作提分的关键细节。",
+  items:[
+    {
+      id:"a07", lv:3, title:"比较结构", en:"Comparatives in Depth",
+      sum:"比较句最容易错在“比较对象不对等”和“the more...the more”的结构上。",
+      points:[
+        "as + 原级 + as；not as/so + 原级 + as。",
+        "the + 比较级, the + 比较级：The more you practice, the better you get.",
+        "比较级前可加 much / far / a lot / even / slightly，不能加 very。",
+        "比较对象要对等：My car is faster than John's（= John's car）。"
+      ],
+      ex:[["The more you practice, the more confident you become.","练得越多，你就越自信。"],["This method is far more efficient than the old one.","这个方法比旧方法高效得多。"]],
+      trap:"“than any student”在逻辑上会把自己也包含进去，同范围比较要用 than any other student。",
+      quiz:[
+        {q:"The more you practice, ___ you become.", o:["the confident","the more confident","more confident"], a:1, e:"the + 比较级, the + 比较级。"},
+        {q:"She is taller than ___ in her class.", o:["any student","any other student","all student"], a:1, e:"同范围内比较要用 any other。"}
+      ]
+    },
+    {
+      id:"a08", lv:3, title:"倍数与程度表达", en:"Multiples & Degree",
+      sum:"“A 是 B 的三倍长”有三种写法，结构都是“倍数 + as...as / 比较级 than / the size of”。",
+      points:[
+        "倍数 + as + 原级 + as：This room is three times as large as that one.",
+        "倍数 + 比较级 + than：three times larger than。",
+        "倍数 + the + 名词（size/length/weight）+ of：three times the size of。",
+        "twice、three times 放在比较结构最前面。"
+      ],
+      ex:[["This room is three times as large as that one.","这个房间是那个的三倍大。"],["The new model is twice the price of the old one.","新款的价钱是旧款的两倍。"]],
+      trap:"“three times larger than”在严格逻辑上有歧义（可能被理解为“大四倍”），正式写作优先用 as...as 或 the size of 结构。",
+      quiz:[
+        {q:"This room is three times ___ that one.", o:["as large as","larger as","as larger as"], a:0, e:"倍数 + as + 原级 + as。"},
+        {q:"The new model is twice ___ of the old one.", o:["the price","price","as price"], a:0, e:"倍数 + the + 名词 + of。"}
+      ]
+    },
+    {
+      id:"a09", lv:3, title:"冠词进阶", en:"Articles in Depth",
+      sum:"高级阶段的冠词考的是“抽象名词具体化”和固定搭配，规则不再是简单的泛指特指。",
+      points:[
+        "抽象名词具体化时加冠词：a great success（一件成功的事）、a kindness（一件善举）。",
+        "the + 形容词表示一类人：the rich、the young，谓语用复数。",
+        "独一无二的职位作表语时不加冠词：He was elected president.",
+        "固定搭配：in charge of、on the rise、at a loss、make a difference。"
+      ],
+      ex:[["The invention was a great success.","这项发明非常成功。"],["The rich are not always happy.","富人并不总是快乐。"]],
+      trap:"“He is a president of the company”与“He was elected president”不同，后者是职位作表语，不加冠词。",
+      quiz:[
+        {q:"The rich ___ not always happy.", o:["is","are","was"], a:1, e:"the + 形容词表示一类人，谓语用复数。"},
+        {q:"He was elected ___ of the committee.", o:["a chairman","chairman","the chairman"], a:1, e:"职位作表语时不加冠词。"}
+      ]
+    },
+    {
+      id:"a10", lv:3, title:"代词指代与一致", en:"Pronoun Reference",
+      sum:"代词必须指代明确、单复数一致。指代不清是高级写作里最隐蔽的错误。",
+      points:[
+        "one / ones 替代可数名词，that / those 替代前面提到的同类事物（常带修饰语）。",
+        "it 指同一个事物，one 指同类中的另一个。",
+        "each / every / everyone 后用单数代词，正式写作中可用 his or her。",
+        "避免代词指代两个可能对象：When John met Tom, he was tired.（he 指谁不明）"
+      ],
+      ex:[["The climate here is milder than that of the north.","这里的气候比北方温和。（that = the climate）"],["I lost my pen and had to buy a new one.","我把笔丢了，只好买一支新的。"]],
+      trap:"比较两个地方的气候时用 that of，不能直接说 than the north——那是在比气候和地区。",
+      quiz:[
+        {q:"The climate here is milder than ___ of the north.", o:["it","that","one"], a:1, e:"替代不可数名词 the climate，用 that。"},
+        {q:"I lost my pen and bought a new ___.", o:["it","one","that"], a:1, e:"同类中的另一个，用 one。"}
+      ]
+    },
+    {
+      id:"a11", lv:3, title:"平行结构", en:"Parallelism",
+      sum:"由 and、or、but、not only...but also 连接的成分，形式必须对称。这是写作中最容易拿分也最容易丢分的地方。",
+      points:[
+        "名词对名词、动词对动词、短语对短语：reading, writing and speaking。",
+        "not only...but also 连接的两部分结构要一致。",
+        "比较结构和关联词两侧同样要求平行：to read is easier than to write。",
+        "列表、标题、简历中的项目也要保持同一语法形式。"
+      ],
+      ex:[["She likes reading, hiking and cooking.","她喜欢读书、徒步和做饭。"],["The plan is not only expensive but also risky.","这个计划不但昂贵而且冒险。"]],
+      trap:"“She likes reading, hiking and to cook”破坏了平行结构，第三项应改为 cooking。",
+      quiz:[
+        {q:"下面哪句平行结构正确？", o:["She likes reading, hiking and to cook.","She likes reading, hiking and cooking.","She likes to read, hiking and cook."], a:1, e:"三项都用动名词。"},
+        {q:"The plan is not only expensive but also ___.", o:["risk","risky","it is risky"], a:1, e:"与 expensive 对称，用形容词 risky。"}
+      ]
+    },
+    {
+      id:"a12", lv:3, title:"修饰语位置与歧义", en:"Modifier Placement",
+      sum:"修饰语放错位置，句子就会表达成另一个意思。only、almost、even 这类词尤其敏感。",
+      points:[
+        "修饰语尽量靠近被修饰的成分。",
+        "only 的位置改变句意：Only I love you（只有我）/ I only love you（只是爱）。",
+        "避免悬垂修饰：Walking home, the rain started 是错的。",
+        "副词的位置：方式副词在动词后，频率副词在实义动词前、be 动词后。"
+      ],
+      ex:[["I only met him once.","我只见过他一次。"],["Walking home, I was caught in the rain.","走回家的路上，我遇上了雨。"]],
+      trap:"悬垂修饰的根源是分词的主语和主句主语不一致，改法有两种：改主句主语，或把分词扩展成从句。",
+      quiz:[
+        {q:"下面哪句没有悬垂修饰？", o:["Walking home, the rain started.","Walking home, I was caught in the rain.","Walking home, it began to rain."], a:1, e:"走路的是 I，与主句主语一致。"},
+        {q:"“Only I saw him.”的意思是？", o:["我只是看见他。","只有我看见了他。","我看见他只有一次。"], a:1, e:"only 修饰 I，表示“只有我”。"}
+      ]
+    }
+  ],
+  exam:[
+    {q:"The more you practice, ___ you become.", o:["the confident","the more confident","more confident"], a:1, e:"the + 比较级, the + 比较级。"},
+    {q:"This room is three times ___ that one.", o:["as large as","larger as","as larger as"], a:0, e:"倍数 + as + 原级 + as。"},
+    {q:"The rich ___ not always happy.", o:["is","are","was"], a:1, e:"the + 形容词表一类人，谓语复数。"},
+    {q:"The climate here is milder than ___ of the north.", o:["it","that","one"], a:1, e:"替代不可数名词用 that。"},
+    {q:"下面哪句平行结构正确？", o:["She likes reading, hiking and to cook.","She likes reading, hiking and cooking.","She likes to read, hiking and cook."], a:1, e:"三项形式要一致。"},
+    {q:"下面哪句没有悬垂修饰？", o:["Walking home, the rain started.","Walking home, I was caught in the rain.","Walking home, it began to rain."], a:1, e:"分词主语与主句主语一致。"}
+  ]
+},
+{
+  id:"a11u", no:11, title:"学术与应用", en:"Academic & Practical",
+  desc:"名词化、逻辑连接、长难句拆解、独立主格、插入语、客观语气——正式写作的六件工具。",
+  items:[
+    {
+      id:"a13", lv:3, title:"名词化与正式表达", en:"Nominalization",
+      sum:"把动词或形容词变成名词，是学术写作最常见的手段：句子更紧凑、更客观。",
+      points:[
+        "动词 → 名词：decide → decision，analyze → analysis，fail → failure。",
+        "形容词 → 名词：able → ability，important → importance。",
+        "名词化后要补足介词：the decision to leave、an increase in price。",
+        "不要过度名词化，否则句子变得含糊难读（“the implementation of the utilization of...”）。"
+      ],
+      ex:[["The company decided to expand. → The company made a decision to expand.","公司决定扩张。"],["Prices increased sharply. → There was a sharp increase in prices.","价格大幅上涨。"]],
+      trap:"名词化后动词的宾语要变成 of 或 to 短语，别把原来的宾语直接堆在后面。",
+      quiz:[
+        {q:"“The committee decided to postpone the meeting.”名词化后是？", o:["The committee made a decision to postpone the meeting.","The committee decision postponed the meeting.","The committee made decision postpone the meeting."], a:0, e:"decision 后接不定式说明内容。"},
+        {q:"“价格大幅上涨”更正式的表达是？", o:["Prices increased sharp.","There was a sharp increase in prices.","Prices are increase sharply."], a:1, e:"名词化 + there be 结构，更符合书面语。"}
+      ]
+    },
+    {
+      id:"a14", lv:3, title:"连接副词与逻辑衔接", en:"Connectors",
+      sum:"连接副词不连接句子结构，只标明逻辑关系。它们后面通常要加逗号。",
+      points:[
+        "转折：however、nevertheless、on the contrary。",
+        "因果：therefore、consequently、as a result、thus。",
+        "递进：moreover、furthermore、in addition、besides。",
+        "举例与总结：for instance、namely、in conclusion、to sum up。"
+      ],
+      ex:[["The plan is expensive; however, it is worth it.","这个计划很贵，不过值得。"],["He missed the deadline; consequently, the proposal was rejected.","他错过了截止日期，结果提案被拒。"]],
+      trap:"however 不是连词，不能像 but 那样直接连接两个句子，要用分号或句号隔开：...; however, ...",
+      quiz:[
+        {q:"The plan is expensive; ___, it is worth it.", o:["however","but","although"], a:0, e:"分号后接连接副词 however。"},
+        {q:"He missed the deadline; ___, the proposal was rejected.", o:["however","consequently","otherwise"], a:1, e:"因果关系用 consequently。"}
+      ]
+    },
+    {
+      id:"a15", lv:3, title:"长难句拆解四步法", en:"Parsing Strategy",
+      sum:"长难句的难不在词，在主干被埋。四步：找主干、圈引导词、剥离修饰、逐层还原。",
+      points:[
+        "第一步找主干：谁 + 做了什么（主谓宾），先忽略所有修饰。",
+        "第二步圈引导词：that、which、who、when、if，判断从句类型和边界。",
+        "第三步剥离修饰：介词短语、分词短语、定语从句通常可整块拿掉。",
+        "第四步逐层还原，把修饰放回原位再翻译。"
+      ],
+      ex:[["The belief that hard work always pays off is being questioned.","“努力总有回报”这个信念正受到质疑。（主干：The belief is being questioned）"],["Faced with rising costs, many small firms have started cutting staff.","面对成本上升，许多小公司开始裁员。（主干：firms have started cutting staff）"]],
+      trap:"句中多个 that 不一定都是引导词，也可能是指示代词（that day）或定语从句的关系词。看它后面是不是完整句子。",
+      quiz:[
+        {q:"拆长句时最先应该做的是？", o:["逐词翻译","找出主句的主谓宾","先查所有生词"], a:1, e:"先立主干，再挂修饰。"},
+        {q:"“The belief that hard work pays off is being questioned.”的主干是？", o:["hard work pays off","The belief is being questioned","that hard work pays off"], a:1, e:"that 从句解释 belief 的内容，主干是 The belief is being questioned。"}
+      ]
+    },
+    {
+      id:"a16", lv:3, title:"独立主格", en:"Absolute Construction",
+      sum:"当分词短语的逻辑主语和主句主语不同时，就要把那个主语写出来——这就是独立主格。",
+      points:[
+        "结构：名词/代词 + 分词、形容词、副词或介词短语。",
+        "用逗号与主句隔开，作时间、原因、条件、伴随状语。",
+        "常见：Weather permitting、The work done、He being absent、Time given。"
+      ],
+      ex:[["Weather permitting, we will go hiking tomorrow.","天气允许的话，我们明天去徒步。"],["The work finished, they went home.","工作做完后，他们回家了。"]],
+      trap:"独立主格的主语和主句主语一定不同；同指时用普通分词短语，不要另加主语。",
+      quiz:[
+        {q:"___ , we will go hiking tomorrow.", o:["Weather permits","Weather permitting","Weather permitted"], a:1, e:"天气“允许”是主动，用现在分词。"},
+        {q:"___ , they went home.", o:["The work finished","The work finishing","Finished the work"], a:0, e:"工作被完成，用过去分词，保留主语。"}
+      ]
+    },
+    {
+      id:"a17", lv:3, title:"插入语与同位语", en:"Parenthesis & Apposition",
+      sum:"插入语让句子有节奏，同位语让信息更精确。两者都用逗号或破折号隔开。",
+      points:[
+        "同位语用名词或名词短语解释前面的名词：Mr. Li, our manager, will attend.",
+        "同位语从句用 that 引导，说明抽象名词的内容：the news that he won.",
+        "常见插入语：in fact、to be honest、as a result、believe it or not。",
+        "插入语去掉后句子依然完整，这是它的判断标准。"
+      ],
+      ex:[["Mr. Li, our new manager, will attend the meeting.","我们的新经理李先生将出席会议。"],["The news that he had resigned surprised us.","他辞职的消息让我们很惊讶。"]],
+      trap:"同位语从句的 that 不作任何成分，只起连接作用；定语从句的 that 要在从句中作主语或宾语。",
+      quiz:[
+        {q:"“The news that he resigned surprised us.”中 that 从句是？", o:["定语从句","同位语从句","宾语从句"], a:1, e:"that 不作成分，说明 news 的内容。"},
+        {q:"下面哪句的插入语使用正确？", o:["Mr. Li, our manager will attend.","Mr. Li, our manager, will attend.","Mr. Li our manager, will attend."], a:1, e:"同位语两端都要用逗号隔开。"}
+      ]
+    },
+    {
+      id:"a18", lv:3, title:"书面语的被动与客观语气", en:"Objective Tone",
+      sum:"学术写作强调“客观”，所以常把“谁做的”隐去，把重点放在“发生了什么”。",
+      points:[
+        "过程与结果用被动：The samples were collected and analyzed.",
+        "避免第一人称主观：不说 I think，改说 It is evident that / The data suggest that。",
+        "用名词化降低情绪浓度：We were disappointed → There was disappointment.",
+        "但被动不能滥用，否则句子失去动作感，读者抓不到重点。"
+      ],
+      ex:[["The samples were collected and analyzed.","样本被采集并分析。"],["The data suggest that the trend will continue.","数据表明这一趋势将持续。"]],
+      trap:"被动句里如果执行者很关键，就必须用 by 引出，否则信息缺失。",
+      quiz:[
+        {q:"学术写作中更合适的表达是？", o:["I think the result is wrong.","The data suggest that the result may be inaccurate.","The result is very very wrong."], a:1, e:"用数据作主语，语气客观。"},
+        {q:"“The samples were collected.”属于？", o:["主动语态","被动语态","系表结构"], a:1, e:"be + 过去分词，被动语态。"}
+      ]
+    }
+  ],
+  exam:[
+    {q:"“The company made a decision to expand.”使用了？", o:["名词化","倒装","虚拟"], a:0, e:"decide 变 decision，是名词化。"},
+    {q:"He missed the deadline; ___, the proposal was rejected.", o:["however","consequently","otherwise"], a:1, e:"因果关系。"},
+    {q:"拆长句时最先应该做的是？", o:["逐词翻译","找出主句的主谓宾","先查所有生词"], a:1, e:"先立主干。"},
+    {q:"___ , we will go hiking tomorrow.", o:["Weather permits","Weather permitting","Weather permitted"], a:1, e:"独立主格，主动关系用现在分词。"},
+    {q:"“The news that he resigned surprised us.”中 that 从句是？", o:["定语从句","同位语从句","宾语从句"], a:1, e:"that 不作成分，说明内容。"},
+    {q:"学术写作中更合适的表达是？", o:["I think the result is wrong.","The data suggest that the result may be inaccurate.","The result is very very wrong."], a:1, e:"客观语气优先。"}
+  ]
+},
+{
+  id:"a12u", no:12, title:"易错专题", en:"Common Pitfalls",
+  desc:"时态呼应、主谓一致进阶、中式英语、易混词、固定搭配、标点——最后一遍扫雷。",
+  items:[
+    {
+      id:"a19", lv:3, title:"时态呼应", en:"Tense Sequence",
+      sum:"主句是过去时，从句通常要往过去退一步——但客观真理永远不退。",
+      points:[
+        "宾语从句的时态受主句牵制：is → was，will → would，has done → had done。",
+        "客观真理、自然规律、习惯性事实保持一般现在时。",
+        "转述时时间和地点词要调整：today → that day，here → there。"
+      ],
+      ex:[["He said he was working late that night.","他说他那天晚上要加班。"],["The teacher told us that water boils at 100 degrees.","老师告诉我们水在 100 度沸腾。"]],
+      trap:"“He said he will come”一般应改为 would come，除非你想强调“现在仍然会来”。",
+      quiz:[
+        {q:"He said he ___ late that night.", o:["is working","was working","works"], a:1, e:"主句过去时，从句相应过去化。"},
+        {q:"The teacher told us that the earth ___ around the sun.", o:["went","goes","would go"], a:1, e:"客观真理保持一般现在时。"}
+      ]
+    },
+    {
+      id:"a20", lv:3, title:"主谓一致进阶", en:"Advanced Agreement",
+      sum:"难的主谓一致不在单词，而在结构：倒装、从句作主语、并列主语、就近就远。",
+      points:[
+        "从句作主语用单数：What he said is true.",
+        "there be 与倒装句遵循就近原则。",
+        "with / along with / as well as 不改变主语的数：The teacher, with his students, is here.",
+        "百分数、分数 + of + 名词，谓语与后面的名词一致：Two thirds of the water is gone.",
+        "each / every ... and ... 用单数：Every boy and every girl has a book."
+      ],
+      ex:[["What he said is true.","他说的是真的。"],["Two thirds of the students are from the south.","三分之二的学生来自南方。"]],
+      trap:"as well as 后面的名词不影响谓语：The teacher, as well as the students, is coming。",
+      quiz:[
+        {q:"What he said ___ true.", o:["are","is","were"], a:1, e:"从句作主语视为单数。"},
+        {q:"The teacher, with his students, ___ coming.", o:["are","is","were"], a:1, e:"with 短语不影响主语单复数。"}
+      ]
+    },
+    {
+      id:"a21", lv:2, title:"中式英语纠错", en:"Chinglish Fixes",
+      sum:"大部分中式英语不是语法错，而是把中文的语序和搭配直接搬过来了。",
+      points:[
+        "副词位置：I like it very much，不是 I very like it。",
+        "开灯 turn on the light，关灯 turn off，不说 open/close the light。",
+        "although 与 but、because 与 so 只能留一个。",
+        "“我很喜欢”用 I really like 或 I like it a lot。"
+      ],
+      ex:[["I like this city very much.","我非常喜欢这座城市。"],["Please turn on the light.","请开一下灯。"]],
+      trap:"“I very like”是最高频的中式英语，very 不能直接修饰动词。",
+      quiz:[
+        {q:"下面哪句正确？", o:["I very like this city.","I like this city very much.","I very much am liking this city."], a:1, e:"very much 放句末修饰 like。"},
+        {q:"下面哪句正确？", o:["Although it rained, but we went out.","Although it rained, we went out.","Although it rained, so we went out."], a:1, e:"although 不再加 but 或 so。"}
+      ]
+    },
+    {
+      id:"a22", lv:3, title:"易混词辨析", en:"Confusable Words",
+      sum:"这些词长得像、意思近，但词性和用法完全不同。写作里错一个，整句就废。",
+      points:[
+        "affect（动词，影响）/ effect（名词，影响）。",
+        "rise（不及物，上升）/ raise（及物，举起、提高）。",
+        "lie（躺，lay-lain）/ lay（放置，laid-laid）。",
+        "borrow（借入）/ lend（借出）；bring（带来）/ take（带走）。",
+        "economic（经济的）/ economical（节约的）。"
+      ],
+      ex:[["The new policy affected thousands of workers.","新政策影响了成千上万的工人。"],["Please raise your hand if you have a question.","有问题请举手。"]],
+      trap:"rise 后面不能跟宾语：Prices rose，不能说 Prices rose the price。",
+      quiz:[
+        {q:"The new policy ___ thousands of workers.", o:["affected","effected","effect"], a:0, e:"影响（动词）是 affect。"},
+        {q:"Prices ___ sharply last year.", o:["raised","rose","rised"], a:1, e:"价格上升是不及物，用 rise 的过去式 rose。"}
+      ]
+    },
+    {
+      id:"a23", lv:3, title:"固定搭配进阶", en:"Advanced Collocations",
+      sum:"高级阶段的搭配考的是“动词 + 介词”的精确性：同一个动词换介词，意思就变了。",
+      points:[
+        "result in（导致）/ result from（由……造成）。",
+        "be responsible for（对……负责）/ be responsible to（对某人负责）。",
+        "account for（解释、占比）/ look into（调查）/ carry out（执行）。",
+        "come up with（想出）/ put up with（忍受）/ keep up with（跟上）。"
+      ],
+      ex:[["The delay resulted from heavy traffic.","延误是由交通拥堵造成的。"],["We need to carry out the plan.","我们需要执行这个计划。"]],
+      trap:"result in 和 result from 方向相反：前者“导致结果”，后者“源于原因”。",
+      quiz:[
+        {q:"The delay ___ heavy traffic.", o:["resulted in","resulted from","resulted"], a:1, e:"延误源于拥堵，用 result from。"},
+        {q:"She ___ a good solution.", o:["came up with","put up with","kept up with"], a:0, e:"想出办法用 come up with。"}
+      ]
+    },
+    {
+      id:"a24", lv:3, title:"标点与书写规范", en:"Punctuation",
+      sum:"英文标点和中文不一样：逗号不能连接两个完整句子，撇号表示所有格和缩写。",
+      points:[
+        "两个完整句子不能只用逗号连接（逗号粘连），要用分号、句号或连词。",
+        "所有格：单数加 's，复数以 s 结尾只加 '。",
+        "缩写：it's = it is；its 是物主代词，两者不能混。",
+        "书名、强调可用斜体；列举三项以上用逗号分隔，最后一项前加 and。"
+      ],
+      ex:[["It's raining, so we stayed home.","下雨了，所以我们待在家。"],["The students' books are on the desk.","学生们的书在桌上。"]],
+      trap:"“Its raining”是错的，应为 It's raining；而“The dog wagged it's tail”应改为 its tail。",
+      quiz:[
+        {q:"下面哪句标点正确？", o:["It was late, we went home.","It was late; we went home.","It was late we went home."], a:1, e:"两个完整句要用分号或连词。"},
+        {q:"“___ going to rain.”应填？", o:["Its","It's","It is's"], a:1, e:"It's = it is。"}
+      ]
+    }
+  ],
+  exam:[
+    {q:"He said he ___ late that night.", o:["is working","was working","works"], a:1, e:"主句过去时，从句过去化。"},
+    {q:"What he said ___ true.", o:["are","is","were"], a:1, e:"从句作主语视为单数。"},
+    {q:"The teacher, with his students, ___ coming.", o:["are","is","were"], a:1, e:"with 短语不影响主语的数。"},
+    {q:"下面哪句正确？", o:["I very like this city.","I like this city very much.","I very much am liking this city."], a:1, e:"very much 放句末。"},
+    {q:"Prices ___ sharply last year.", o:["raised","rose","rised"], a:1, e:"不及物“上升”用 rise，过去式 rose。"},
+    {q:"下面哪句标点正确？", o:["It was late, we went home.","It was late; we went home.","It was late we went home."], a:1, e:"两个完整句用分号连接。"}
+  ]
+}
+];
+
+/* =========================================================
+   新概念英语第一册（L1–144）
+   ========================================================= */
+const U_N = [
+{
+  id:"n1", no:1, title:"be 动词与物主代词", en:"Lesson 1–14",
+  desc:"Excuse me! Is this your handbag? —— 第一册的开头，全在练 be 动词和 my/your。",
+  items:[
+    {
+      id:"n01", lesson:"L1-2", lv:1, title:"Is this your...?", en:"be 动词疑问句",
+      sum:"新概念第一课就在用 Is this your handbag?——be 动词的疑问句，把 is 提到句首就行。",
+      points:[
+        "陈述 This is my handbag. → 疑问 Is this your handbag?",
+        "肯定回答 Yes, it is. 否定回答 No, it isn't.",
+        "this 指近处，that 指远处；问句里 this 通常换成 your。"
+      ],
+      ex:[["Is this your handbag? Yes, it is.","这是你的手提包吗？是的。"],["Is that your umbrella? No, it isn't.","那是你的伞吗？不是。"]],
+      trap:"简略回答不能说 Yes, it's.，必须说全 Yes, it is.——缩写只能用在否定回答里。",
+      quiz:[
+        {q:"— Is this your coat? — Yes, ___.", o:["it's","it is","this is"], a:1, e:"肯定简略回答用 Yes, it is.，不能缩写。"},
+        {q:"把 This is my book. 改成疑问句：", o:["Is this your book?","Is this my book?","This is your book?"], a:0, e:"be 动词提到句首，my 相应改成 your。"}
+      ]
+    },
+    {
+      id:"n02", lesson:"L3-4", lv:1, title:"否定句与 Here is", en:"否定与递物",
+      sum:"“这不是我的……”用 is not；把东西递给别人说 Here is / Here are。",
+      points:[
+        "This is not my umbrella. = This isn't my umbrella.",
+        "Here is my ticket.（单数）Here are your books.（复数）",
+        "道歉用 Sorry. 或 I'm sorry."
+      ],
+      ex:[["This is not my umbrella.","这不是我的伞。"],["Here is my ticket.","这是我的票。"]],
+      trap:"Here is 后接单数，Here are 后接复数，不要一律用 is。",
+      quiz:[
+        {q:"___ my books.", o:["Here is","Here are","Here be"], a:1, e:"复数名词用 Here are。"},
+        {q:"This ___ my umbrella.", o:["is not","not is","no is"], a:0, e:"否定词 not 放在 be 后面。"}
+      ]
+    },
+    {
+      id:"n03", lesson:"L5-6", lv:1, title:"国籍与 be 动词人称", en:"Nationality",
+      sum:"Nice to meet you. 之后马上问 What nationality are you?——be 动词随人称变。",
+      points:[
+        "I am / you are / he she it is / we you they are。",
+        "问国籍 What nationality are you? 问来自哪里 Where are you from?",
+        "What make is it? 用来问品牌或型号。"
+      ],
+      ex:[["What nationality are you? I'm Chinese.","你是什么国籍？我是中国人。"],["What make is it? It's a Toyota.","这是什么牌子的？丰田。"]],
+      trap:"回答国籍用形容词 Chinese / English，不用 China / England。",
+      quiz:[
+        {q:"— What nationality ___ you?", o:["is","are","am"], a:1, e:"主语 you 用 are。"},
+        {q:"She ___ from Japan.", o:["are","is","am"], a:1, e:"第三人称单数用 is。"}
+      ]
+    },
+    {
+      id:"n04", lesson:"L7-8", lv:1, title:"职业与 a / an", en:"Jobs",
+      sum:"Are you a teacher? —— 说职业时，单数可数名词前必须有 a 或 an。",
+      points:[
+        "I am a student. / He is an engineer.",
+        "问职业：What is your job? 或 What do you do?",
+        "复数职业不加 a：They are teachers."
+      ],
+      ex:[["Are you a teacher? No, I'm not. I'm a student.","你是老师吗？不是，我是学生。"],["What's your job? I'm an engineer.","你做什么工作？我是工程师。"]],
+      trap:"“我是中国人”是 I'm Chinese，不加 a；但“我是老师”必须 I'm a teacher。",
+      quiz:[
+        {q:"He is ___ engineer.", o:["a","an","不填"], a:1, e:"engineer 以元音音素开头用 an。"},
+        {q:"They are ___.", o:["teacher","teachers","a teacher"], a:1, e:"复数职业用复数名词，不加 a。"}
+      ]
+    },
+    {
+      id:"n05", lesson:"L9-10", lv:1, title:"How are you / Look at", en:"问候与看",
+      sum:"How are you? 是问候，Look at 后面接宾语。这两个句型在第一册开头反复出现。",
+      points:[
+        "How are you? — Fine, thanks. And you?",
+        "Look at + 宾语：Look at that picture.",
+        "描述状态用 be + 形容词：I'm very well / tired / hungry."
+      ],
+      ex:[["How are you today? I'm very well, thank you.","你今天好吗？我很好，谢谢。"],["Look at that man. He's tired.","看那个人，他累了。"]],
+      trap:"回答 How are you 用 well 或 fine，不用 good 修饰人。",
+      quiz:[
+        {q:"— How are you? — ___", o:["I'm fine, thank you.","I'm fine, you?","Thank you you."], a:0, e:"标准回答 Fine / I'm fine, thank you."},
+        {q:"Look ___ the blackboard.", o:["at","on","to"], a:0, e:"look at 是固定搭配。"}
+      ]
+    },
+    {
+      id:"n06", lesson:"L11-14", lv:2, title:"whose 与名词所有格", en:"Whose",
+      sum:"Whose shirt is this? —— whose 问“谁的”，回答用 's 所有格或物主代词。",
+      points:[
+        "Whose is this? / Whose shirt is this? 两种问法都对。",
+        "回答：It's Tim's. / It's mine. / It's my father's.",
+        "名词所有格加 's；以 s 结尾的复数只加 '：the students' books。"
+      ],
+      ex:[["Whose shirt is this? It's my father's.","这是谁的衬衫？我父亲的。"],["Whose is this handbag? It's hers.","这个手提包是谁的？她的。"]],
+      trap:"“……的”要在名词后加 's，不能直接用名词原形：my father's car，不是 my father car。",
+      quiz:[
+        {q:"___ bag is this?", o:["Who","Whose","Whom"], a:1, e:"问“谁的”用 whose。"},
+        {q:"It's my ___ car.", o:["father","father's","fathers"], a:1, e:"名词所有格加 's。"}
+      ]
+    }
+  ],
+  exam:[
+    {q:"— Is this your pen? — Yes, ___.", o:["it's","it is","this is"], a:1, e:"肯定回答不能缩写。"},
+    {q:"This ___ my umbrella.", o:["is not","not is","no is"], a:0, e:"not 放 be 后。"},
+    {q:"— What nationality ___ you?", o:["is","are","am"], a:1, e:"you 用 are。"},
+    {q:"He is ___ engineer.", o:["a","an","不填"], a:1, e:"元音音素开头用 an。"},
+    {q:"Look ___ that picture.", o:["at","on","in"], a:0, e:"look at 固定搭配。"},
+    {q:"___ bag is this?", o:["Who","Whose","Whom"], a:1, e:"问所属用 whose。"}
+  ]
+},
+{
+  id:"n2", no:2, title:"复数、there be 与 where", en:"Lesson 15–30",
+  desc:"从护照检查到 Mrs. Smith 的厨房，练复数、there be 和位置表达。",
+  items:[
+    {
+      id:"n07", lesson:"L15-16", lv:1, title:"名词复数与 These are", en:"Plurals",
+      sum:"名词变复数，be 动词也要跟着变：These are our passports.",
+      points:[
+        "规则复数加 -s / -es；不规则：man-men、woman-women、child-children、foot-feet。",
+        "These are my passports. / They are Danish.",
+        "this → these，that → those。"
+      ],
+      ex:[["These are our passports.","这些是我们的护照。"],["They are Danish.","他们是丹麦人。"]],
+      trap:"“这些是”用 These are，不是 This are。",
+      quiz:[
+        {q:"These ___ my books.", o:["is","are","be"], a:1, e:"复数主语用 are。"},
+        {q:"There are three ___ in the room.", o:["childs","children","childes"], a:1, e:"child 的复数是 children。"}
+      ]
+    },
+    {
+      id:"n08", lesson:"L17-18", lv:1, title:"How do you do 与复数人称", en:"Greetings",
+      sum:"How do you do? 是初次见面的正式问候，回答还是同一句。",
+      points:[
+        "How do you do? 回答 How do you do?（不是 I'm fine）。",
+        "What are their jobs? 复数问职业。",
+        "their / our / your 后接复数名词：their jobs。"
+      ],
+      ex:[["How do you do? How do you do?","你好。（初次见面）"],["What are their jobs? They're mechanics.","他们是做什么的？技工。"]],
+      trap:"How do you do 不是问“你好吗”，回答 I'm fine 就错了。",
+      quiz:[
+        {q:"— How do you do? — ___", o:["I'm fine, thanks.","How do you do?","Very well."], a:1, e:"正式问候，原句回敬。"},
+        {q:"What are ___ jobs?", o:["they","their","them"], a:1, e:"名词前用形容词性物主代词 their。"}
+      ]
+    },
+    {
+      id:"n09", lesson:"L19-20", lv:1, title:"形容词表语与宾格", en:"Adjectives & Object Pronouns",
+      sum:"Tired and thirsty. / Look at them! —— 形容词放 be 后面，代词用宾格。",
+      points:[
+        "主语 + be + 形容词：The children are tired.",
+        "宾格 them / us / him / her 放动词或介词后。",
+        "Look at them，不是 look at they。"
+      ],
+      ex:[["The children are tired and thirsty.","孩子们又累又渴。"],["Look at them! They're very happy.","看他们！他们很开心。"]],
+      trap:"介词后面用宾格：with me、for them，不用 I、they。",
+      quiz:[
+        {q:"Look at ___! They are playing.", o:["they","them","their"], a:1, e:"介词后接宾格。"},
+        {q:"The children ___ thirsty.", o:["is","are","am"], a:1, e:"复数主语用 are。"}
+      ]
+    },
+    {
+      id:"n10", lesson:"L21-24", lv:2, title:"祈使句与双宾语", en:"Imperatives & Double Objects",
+      sum:"Give me a book please. —— 祈使句用动词原形，双宾语是“人前物后”。",
+      points:[
+        "Give me a book. = Give a book to me.",
+        "which 用来在几个东西里选：Which book? Which glasses?",
+        "please 放句末，语气礼貌。"
+      ],
+      ex:[["Give me a book please, Jane.","请给我一本书，简。"],["Which glasses? These glasses?","哪几只杯子？这几只吗？"]],
+      trap:"双宾语顺序是 give sb sth；如果先说物再说人，要加 to：give it to me。",
+      quiz:[
+        {q:"Give ___ a pen, please.", o:["I","me","my"], a:1, e:"动词后用宾格。"},
+        {q:"Give the book ___ me.", o:["for","to","at"], a:1, e:"物在前、人在后，要加 to。"}
+      ]
+    },
+    {
+      id:"n11", lesson:"L25-26", lv:1, title:"there be 与 where", en:"There be",
+      sum:"There is a refrigerator in the kitchen. —— there be 说“有什么”，where 问“在哪”。",
+      points:[
+        "There is + 单数或不可数，There are + 复数。",
+        "Where is it? / Where are they?",
+        "位置介词：in、on、under、near、beside。"
+      ],
+      ex:[["There is a refrigerator in the kitchen.","厨房里有一台冰箱。"],["Where are the bottles? They're on the table.","瓶子在哪儿？在桌上。"]],
+      trap:"“厨房里有一台冰箱”用 There is，不能说 The kitchen has a refrigerator。",
+      quiz:[
+        {q:"___ a refrigerator in the kitchen.", o:["There is","There are","It has"], a:0, e:"单数用 There is。"},
+        {q:"Where ___ the bottles?", o:["is","are","be"], a:1, e:"复数用 are。"}
+      ]
+    },
+    {
+      id:"n12", lesson:"L27-30", lv:1, title:"must 与祈使", en:"Must",
+      sum:"Come in, Amy. / What must I do? —— must 表“必须”，后面永远跟原形。",
+      points:[
+        "must + 动词原形，没有人称变化。",
+        "What must I do? 问“我该做什么”。",
+        "mustn't 表示禁止，不是“不必”。"
+      ],
+      ex:[["What must I do, Mrs. Jones?","我该做什么，琼斯太太？"],["You must open the window.","你必须把窗户打开。"]],
+      trap:"must 后面不接 to，也不加 -s：He must go，不是 He musts go。",
+      quiz:[
+        {q:"You ___ open the window.", o:["must","must to","are must"], a:0, e:"must + 原形。"},
+        {q:"He ___ go now.", o:["must","musts","must to"], a:0, e:"must 不随人称变化。"}
+      ]
+    }
+  ],
+  exam:[
+    {q:"These ___ our passports.", o:["is","are","be"], a:1, e:"复数主语用 are。"},
+    {q:"— How do you do? — ___", o:["I'm fine, thanks.","How do you do?","Very well."], a:1, e:"原句回敬。"},
+    {q:"Look at ___! They are happy.", o:["they","them","their"], a:1, e:"介词后用宾格。"},
+    {q:"Give the book ___ me.", o:["for","to","at"], a:1, e:"物在前人在后加 to。"},
+    {q:"___ a refrigerator in the kitchen.", o:["There is","There are","It has"], a:0, e:"单数用 There is。"},
+    {q:"He ___ go now.", o:["must","musts","must to"], a:0, e:"must 无人称变化。"}
+  ]
+},
+{
+  id:"n3", no:3, title:"进行时与打算", en:"Lesson 29–44",
+  desc:"Where's Sally? She's in the garden. —— 进行时、be going to、there be 的问句。",
+  items:[
+    {
+      id:"n13", lesson:"L29-32", lv:1, title:"现在进行时", en:"Present Continuous",
+      sum:"What's he doing? He's reading. —— be + doing，表示此刻正在做。",
+      points:[
+        "结构 am/is/are + doing：She is sitting under the tree.",
+        "问句 What's he doing? / What are they doing?",
+        "常见动词加 -ing：sit-sitting、run-running、make-making。"
+      ],
+      ex:[["Where's Sally? She's in the garden. She's sitting under the tree.","萨莉在哪儿？在花园里，坐在树下。"],["What's he doing? He's reading a book.","他在做什么？在看书。"]],
+      trap:"进行时不能漏掉 be：He reading 是错的，应为 He is reading。",
+      quiz:[
+        {q:"What ___ he doing?", o:["is","are","does"], a:0, e:"第三人称单数用 is。"},
+        {q:"She ___ under the tree.", o:["sit","is sitting","sits now"], a:1, e:"正在进行，用 be + doing。"}
+      ]
+    },
+    {
+      id:"n14", lesson:"L33-34", lv:1, title:"进行时的复数与天气", en:"Plural Continuous",
+      sum:"A fine day. The sun is shining. —— 复数主语用 are doing，天气也用它。",
+      points:[
+        "They are walking over the bridge. / The children are sleeping.",
+        "描述天气：It's raining. / The sun is shining.",
+        "现在分词短语可作定语：the man walking across the street。"
+      ],
+      ex:[["It's a fine day. The sun is shining.","今天天气很好，阳光灿烂。"],["The children are playing in the garden.","孩子们在花园里玩。"]],
+      trap:"天气主语用 it：It's raining，不说 The sky is raining。",
+      quiz:[
+        {q:"The children ___ in the garden.", o:["is playing","are playing","plays"], a:1, e:"复数主语用 are doing。"},
+        {q:"___ a fine day today.", o:["It is","There is","This is"], a:0, e:"说天气用 it 作主语。"}
+      ]
+    },
+    {
+      id:"n15", lesson:"L35-36", lv:2, title:"where 与进行时连用", en:"Where + Continuous",
+      sum:"Where are the children? They're running along the river. —— 问位置，答动作。",
+      points:[
+        "Where is/are + 主语？回答用进行时描述正在做的事。",
+        "介词短语表位置：along the river、across the street、between the trees。",
+        "Our village 里常见：The village is in a valley."
+      ],
+      ex:[["Where are the children? They're running along the river.","孩子们在哪儿？沿着河边跑。"],["Our village is in a valley.","我们的村庄在山谷里。"]],
+      trap:"where 问句里 be 动词要与后面的主语一致，不看问的是谁。",
+      quiz:[
+        {q:"Where ___ the children?", o:["is","are","do"], a:1, e:"children 是复数，用 are。"},
+        {q:"They're walking ___ the street.", o:["across","cross","through across"], a:0, e:"across 表示“穿过（表面）”。"}
+      ]
+    },
+    {
+      id:"n16", lesson:"L37-38", lv:2, title:"be going to 表打算", en:"Be going to",
+      sum:"What are you going to do? I'm going to paint the bookcase. —— 已经想好的事用它。",
+      points:[
+        "结构 be going to + 动词原形。",
+        "问打算：What are you going to do?",
+        "回答常带目的：I'm going to paint it pink."
+      ],
+      ex:[["What are you going to do? I'm going to paint the bookcase.","你打算做什么？我打算把书架刷了。"],["We're going to see a film tonight.","我们今晚打算看电影。"]],
+      trap:"be going to 后面用原形，不能加 -ing：going to painting 是错的。",
+      quiz:[
+        {q:"I ___ paint the bookcase.", o:["am going to","going to","am go to"], a:0, e:"be going to + 原形。"},
+        {q:"What ___ you going to do?", o:["is","are","do"], a:1, e:"主语 you 用 are。"}
+      ]
+    },
+    {
+      id:"n17", lesson:"L39-40", lv:1, title:"祈使句否定 Don't", en:"Negative Imperatives",
+      sum:"Don't drop it! —— 祈使句的否定在动词原形前加 Don't。",
+      points:[
+        "Don't + 动词原形：Don't drop it! / Don't be late.",
+        "肯定祈使句直接用原形：Put it on the table.",
+        "祈使句的主语 you 通常省略。"
+      ],
+      ex:[["Don't drop it!","别把它摔了！"],["Put the vase on the table, please.","请把花瓶放在桌上。"]],
+      trap:"祈使句否定是 Don't + 原形，不是 Not + 原形。",
+      quiz:[
+        {q:"___ drop it!", o:["Not","Don't","Doesn't"], a:1, e:"祈使句否定用 Don't。"},
+        {q:"___ the door, please.", o:["Open","Opens","Opening"], a:0, e:"祈使句用动词原形。"}
+      ]
+    },
+    {
+      id:"n18", lesson:"L41-44", lv:2, title:"there be 的问句与 some/any", en:"Is there any...?",
+      sum:"Is there a bookcase in the room? Are there any books on the shelf? —— 疑问用 any。",
+      points:[
+        "一般疑问句：Is there...? / Are there...?",
+        "肯定句用 some，疑问和否定用 any。",
+        "回答：Yes, there is. / No, there aren't."
+      ],
+      ex:[["Is there a bookcase in the room? Yes, there is.","房间里有书架吗？有。"],["Are there any books on the shelf? No, there aren't.","书架上有书吗？没有。"]],
+      trap:"疑问句和否定句里用 any，不用 some：Are there any books?",
+      quiz:[
+        {q:"Are there ___ books on the shelf?", o:["some","any","much"], a:1, e:"疑问句用 any。"},
+        {q:"___ there a bookcase in the room?", o:["Is","Are","Has"], a:0, e:"单数用 Is there。"}
+      ]
+    }
+  ],
+  exam:[
+    {q:"What ___ he doing?", o:["is","are","does"], a:0, e:"第三人称单数用 is。"},
+    {q:"The children ___ in the garden.", o:["is playing","are playing","plays"], a:1, e:"复数主语用 are doing。"},
+    {q:"I ___ paint the bookcase.", o:["am going to","going to","am go to"], a:0, e:"be going to + 原形。"},
+    {q:"___ drop it!", o:["Not","Don't","Doesn't"], a:1, e:"祈使句否定用 Don't。"},
+    {q:"Are there ___ books on the shelf?", o:["some","any","much"], a:1, e:"疑问句用 any。"},
+    {q:"___ a fine day today.", o:["It is","There is","This is"], a:0, e:"天气用 it 作主语。"}
+  ]
+},
+{
+  id:"n4", no:4, title:"一般现在时与 can", en:"Lesson 45–60",
+  desc:"Can you make the tea? / Do you like coffee? —— 一般现在时和情态动词 can 登场。",
+  items:[
+    {
+      id:"n19", lesson:"L45-46", lv:1, title:"can 表能力与请求", en:"Can",
+      sum:"Can you make the tea? Yes, of course. —— can 表能力，也用来提出请求。",
+      points:[
+        "can + 动词原形，无人称变化。",
+        "请求：Can you...? 回答 Certainly. / Of course. / I'm afraid I can't.",
+        "否定 can't = cannot。"
+      ],
+      ex:[["Can you make the tea? Yes, of course.","你会泡茶吗？当然。"],["I can't lift this box. It's too heavy.","我搬不动这个箱子，太重了。"]],
+      trap:"can 后面不加 to，也不加 -s：She can swim，不是 She cans swim。",
+      quiz:[
+        {q:"She ___ swim very well.", o:["can","cans","can to"], a:0, e:"can 无人称变化。"},
+        {q:"— Can you help me? — ___", o:["Yes, I can.","Yes, I do.","Yes, I am."], a:0, e:"用 can 提问就用 can 回答。"}
+      ]
+    },
+    {
+      id:"n20", lesson:"L47-48", lv:1, title:"一般现在时与 do you like", en:"Present Simple",
+      sum:"Do you like coffee? —— 实义动词的疑问句要请 do 帮忙。",
+      points:[
+        "Do you like...? Yes, I do. / No, I don't.",
+        "一般现在时表喜好、习惯。",
+        "助动词 do 后面动词用原形：Do you want...?"
+      ],
+      ex:[["Do you like coffee? Yes, I do.","你喜欢咖啡吗？喜欢。"],["Do you want a cup of tea? No, thank you.","你要一杯茶吗？不用，谢谢。"]],
+      trap:"疑问句里动词回到原形：Does he likes 是错的，应为 Does he like。",
+      quiz:[
+        {q:"___ you like coffee?", o:["Do","Are","Does"], a:0, e:"主语 you 用 Do。"},
+        {q:"— Do you want some tea? — ___", o:["Yes, I do.","Yes, I am.","Yes, I want."], a:0, e:"do 提问，do 回答。"}
+      ]
+    },
+    {
+      id:"n21", lesson:"L49-50", lv:2, title:"第三人称单数与 likes", en:"Third Person -s",
+      sum:"He likes beef, but he doesn't like lamb. —— 第三人称单数要加 -s，否定靠 doesn't。",
+      points:[
+        "he/she/it 后面动词加 -s / -es：likes、goes、watches。",
+        "否定 doesn't + 原形：He doesn't like lamb.",
+        "疑问 Does he like...? 同样用原形。"
+      ],
+      ex:[["He likes beef, but he doesn't like lamb.","他喜欢牛肉，但不喜欢羊肉。"],["Does she want any meat? Yes, she does.","她要肉吗？要。"]],
+      trap:"doesn't 后面的动词必须回到原形：doesn't likes 是错的。",
+      quiz:[
+        {q:"He ___ lamb.", o:["don't like","doesn't like","doesn't likes"], a:1, e:"第三人称单数否定用 doesn't + 原形。"},
+        {q:"___ she want any meat?", o:["Do","Does","Is"], a:1, e:"第三人称单数疑问用 Does。"}
+      ]
+    },
+    {
+      id:"n22", lesson:"L51-52", lv:2, title:"What's ... like?", en:"What is it like?",
+      sum:"What's the climate like in your country? —— 问“怎么样”，用 What's ... like。",
+      points:[
+        "What's the weather like? 问天气怎么样。",
+        "回答用形容词：It's mild / pleasant / terrible.",
+        "like 在这里是介词“像”，不是动词“喜欢”。"
+      ],
+      ex:[["What's the climate like in your country? It's mild.","你们国家气候怎么样？很温和。"],["What's the weather like today? It's cold and wet.","今天天气怎么样？又冷又潮。"]],
+      trap:"What's she like? 问性格；What does she like? 问她喜欢什么。两句只差一个词。",
+      quiz:[
+        {q:"___ the weather like today?", o:["What's","How's","What does"], a:0, e:"问“怎么样”用 What's ... like。"},
+        {q:"It's very ___ in winter here.", o:["cold","coldly","a cold"], a:0, e:"系动词后用形容词。"}
+      ]
+    },
+    {
+      id:"n23", lesson:"L53-54", lv:2, title:"Where do you come from?", en:"Origin",
+      sum:"Where do you come from? I come from England. —— 问来自哪里，动词用一般现在时。",
+      points:[
+        "Where do you come from? = Where are you from?",
+        "回答：I come from... / I'm from...",
+        "第三人称：Where does he come from?"
+      ],
+      ex:[["Where do you come from? I come from England.","你来自哪里？我来自英国。"],["Where does she come from? She comes from Japan.","她来自哪里？日本。"]],
+      trap:"疑问句里已经有了 do/does，后面动词用原形：Where does he comes 是错的。",
+      quiz:[
+        {q:"Where ___ he come from?", o:["do","does","is"], a:1, e:"第三人称单数用 does。"},
+        {q:"I ___ from England.", o:["come","comes","am come"], a:0, e:"主语 I 用原形。"}
+      ]
+    },
+    {
+      id:"n24", lesson:"L55-60", lv:2, title:"频率副词与时间表达", en:"Frequency & Time",
+      sum:"What do they usually do? / What's the time? —— 频率副词放动词前，时间说法有一套固定格式。",
+      points:[
+        "频率副词 always / usually / often / sometimes / never 放在实义动词前、be 动词后。",
+        "时间：It's seven o'clock. / It's half past seven. / It's a quarter to eight.",
+        "问时间：What's the time? / What time is it?"
+      ],
+      ex:[["What do they usually do in the evening? They usually watch TV.","他们晚上通常做什么？通常看电视。"],["What's the time? It's half past seven.","几点了？七点半。"]],
+      trap:"频率副词不能放在动词后：I usually go，不是 I go usually。",
+      quiz:[
+        {q:"She ___ goes to work by bus.", o:["usually","usual","is usually"], a:0, e:"频率副词放实义动词前。"},
+        {q:"It's ___ past seven.", o:["half","halves","a half"], a:0, e:"half past seven = 七点半。"}
+      ]
+    }
+  ],
+  exam:[
+    {q:"She ___ swim very well.", o:["can","cans","can to"], a:0, e:"can 无人称变化。"},
+    {q:"___ you like coffee?", o:["Do","Are","Does"], a:0, e:"主语 you 用 Do。"},
+    {q:"He ___ lamb.", o:["don't like","doesn't like","doesn't likes"], a:1, e:"doesn't + 原形。"},
+    {q:"___ the weather like today?", o:["What's","How's","What does"], a:0, e:"What's ... like 问情况。"},
+    {q:"Where ___ he come from?", o:["do","does","is"], a:1, e:"第三人称单数用 does。"},
+    {q:"She ___ goes to work by bus.", o:["usually","usual","is usually"], a:0, e:"频率副词在实义动词前。"}
+  ]
+},
+{
+  id:"n5", no:5, title:"一般过去时入门", en:"Lesson 61–76",
+  desc:"What's the matter? / Last week Mrs. Mills went to London. —— 从病症到叙事，过去时开始。",
+  items:[
+    {
+      id:"n25", lesson:"L61-62", lv:1, title:"What's the matter 与 have got", en:"Illness",
+      sum:"What's the matter with him? He has a bad cold. —— 说病痛用 have (got)。",
+      points:[
+        "What's the matter? 问“怎么了”。",
+        "I have a headache / a cold / a temperature.",
+        "英式常用 have got：He's got a bad cold."
+      ],
+      ex:[["What's the matter with him? He has a bad cold.","他怎么了？他得了重感冒。"],["I've got a headache.","我头疼。"]],
+      trap:"have 表“生病”时不能省：I am a cold 是错的，应为 I have a cold。",
+      quiz:[
+        {q:"What's the matter ___ her?", o:["with","to","of"], a:0, e:"What's the matter with sb 是固定说法。"},
+        {q:"He ___ a bad cold.", o:["has","have","is"], a:0, e:"第三人称单数用 has。"}
+      ]
+    },
+    {
+      id:"n26", lesson:"L63-64", lv:1, title:"医嘱里的 mustn't / don't", en:"Doctor's Advice",
+      sum:"You mustn't lift that box. / Don't eat too much. —— 禁止和劝告两种说法。",
+      points:[
+        "mustn't 表“禁止、千万别”。",
+        "Don't + 原形 表一般的劝告。",
+        "医嘱常用：You must stay in bed for two days."
+      ],
+      ex:[["You mustn't lift that box.","你千万别搬那个箱子。"],["Don't eat too much meat.","别吃太多肉。"]],
+      trap:"mustn't 是“不许”，needn't 是“不必”，两个别混。",
+      quiz:[
+        {q:"You ___ smoke here. It's a hospital.", o:["needn't","mustn't","don't have to"], a:1, e:"禁止用 mustn't。"},
+        {q:"___ eat too much meat.", o:["Not","Don't","Doesn't"], a:1, e:"祈使句否定用 Don't。"}
+      ]
+    },
+    {
+      id:"n27", lesson:"L65-68", lv:2, title:"时间与年龄说法", en:"Time & Age",
+      sum:"How old are you? / What's the time? —— 年龄和时间各有固定问法。",
+      points:[
+        "年龄：How old are you? I'm eighteen (years old).",
+        "整点 It's seven o'clock；半点 half past；一刻 a quarter past / to。",
+        "具体时刻加 a.m. / p.m.，或直接说 It's seven fifteen."
+      ],
+      ex:[["How old are you? I'm eighteen years old.","你多大了？我十八岁。"],["It's a quarter to nine.","差一刻九点。"]],
+      trap:"a quarter to nine 是“八点四十五”，to 表示“差多少到下一个整点”。",
+      quiz:[
+        {q:"— ___ are you? — I'm eighteen.", o:["How old","How many","What age"], a:0, e:"问年龄用 How old。"},
+        {q:"It's a quarter ___ nine.（8:45）", o:["past","to","of"], a:1, e:"差一刻用 to。"}
+      ]
+    },
+    {
+      id:"n28", lesson:"L69-70", lv:2, title:"was / were 与过去时间", en:"Past be",
+      sum:"The car race was exciting. —— be 动词的过去式是 was / were。",
+      points:[
+        "I/he/she/it 用 was，you/we/they 用 were。",
+        "过去时间：yesterday、last week、two days ago、in 1990。",
+        "否定 wasn't / weren't。"
+      ],
+      ex:[["The car race was very exciting.","那场车赛非常刺激。"],["They were at home yesterday.","他们昨天在家。"]],
+      trap:"there be 的过去式：There was a race yesterday. / There were many people.",
+      quiz:[
+        {q:"They ___ at home yesterday.", o:["was","were","are"], a:1, e:"复数主语用 were。"},
+        {q:"There ___ a race last Sunday.", o:["was","were","is"], a:0, e:"单数用 was。"}
+      ]
+    },
+    {
+      id:"n29", lesson:"L71-72", lv:2, title:"规则动词过去式", en:"Regular Past",
+      sum:"He's awful! He telephoned me three times. —— 规则动词加 -ed，读音有三种。",
+      points:[
+        "一般加 -ed：work-worked、call-called。",
+        "以 e 结尾加 d：live-lived；辅音字母 + y 变 i 加 ed：carry-carried。",
+        "重读闭音节双写：stop-stopped、plan-planned。"
+      ],
+      ex:[["He telephoned me three times yesterday.","他昨天给我打了三次电话。"],["We played football after school.","放学后我们踢了足球。"]],
+      trap:"-ed 不等于“过去分词”，它只是过去式；动词的三种形式要一起记。",
+      quiz:[
+        {q:"He ___ me three times yesterday.", o:["telephone","telephoned","telephoning"], a:1, e:"过去动作用 -ed。"},
+        {q:"She ___ the box to the door.", o:["carryed","carried","carry"], a:1, e:"辅音 + y 变 i 加 ed。"}
+      ]
+    },
+    {
+      id:"n30", lesson:"L73-76", lv:2, title:"不规则动词与过去叙事", en:"Irregular Past",
+      sum:"Last week Mrs. Mills went to London. —— 讲故事要用过去时，不规则动词必须背。",
+      points:[
+        "常见不规则：go-went、see-saw、have-had、do-did、take-took、buy-bought。",
+        "叙事顺序用 then、after that、finally 串联。",
+        "过去时的句子里，每个动作都要体现过去。"
+      ],
+      ex:[["Last week Mrs. Mills went to London.","上周米尔斯太太去了伦敦。"],["She bought a hat and then met an old friend.","她买了一顶帽子，然后遇到一位老朋友。"]],
+      trap:"叙事中不要一会儿过去一会儿现在：She went there and buys a hat 是错的。",
+      quiz:[
+        {q:"Last week she ___ to London.", o:["go","went","goes"], a:1, e:"过去时间用过去式 went。"},
+        {q:"He ___ a new hat yesterday.", o:["buy","bought","buys"], a:1, e:"buy 的过去式是 bought。"}
+      ]
+    }
+  ],
+  exam:[
+    {q:"What's the matter ___ her?", o:["with","to","of"], a:0, e:"固定说法。"},
+    {q:"You ___ smoke here. It's a hospital.", o:["needn't","mustn't","don't have to"], a:1, e:"禁止用 mustn't。"},
+    {q:"— ___ are you? — I'm eighteen.", o:["How old","How many","What age"], a:0, e:"问年龄。"},
+    {q:"They ___ at home yesterday.", o:["was","were","are"], a:1, e:"复数用 were。"},
+    {q:"He ___ me three times yesterday.", o:["telephone","telephoned","telephoning"], a:1, e:"规则动词加 -ed。"},
+    {q:"Last week she ___ to London.", o:["go","went","goes"], a:1, e:"go 的过去式 went。"}
+  ]
+},
+{
+  id:"n6", no:6, title:"过去时叙事与完成时", en:"Lesson 77–94",
+  desc:"Did you...? / Have you had...? —— 过去时问句，以及刚登场的现在完成时。",
+  items:[
+    {
+      id:"n31", lesson:"L77-78", lv:2, title:"过去时的疑问与否定", en:"Past Questions",
+      sum:"Did you have a good time? —— 过去时的疑问和否定都交给 did。",
+      points:[
+        "疑问：Did + 主语 + 动词原形？",
+        "否定：主语 + didn't + 动词原形。",
+        "回答：Yes, I did. / No, I didn't."
+      ],
+      ex:[["Did you have a good time? Yes, we did.","你们玩得开心吗？是的。"],["I didn't see him yesterday.","我昨天没见到他。"]],
+      trap:"did 已经表示过去，后面必须回到原形：Did you went 是错的。",
+      quiz:[
+        {q:"___ you see him yesterday?", o:["Did","Do","Have"], a:0, e:"过去时疑问用 Did。"},
+        {q:"I ___ go to the party.", o:["didn't","don't","wasn't"], a:0, e:"过去时否定用 didn't + 原形。"}
+      ]
+    },
+    {
+      id:"n32", lesson:"L79-82", lv:2, title:"must / need 与 had", en:"Shopping List",
+      sum:"I must go to the grocer's. / I had a cup of coffee. —— must 表需要，had 是 have 的过去式。",
+      points:[
+        "must 表示“必须、得去”：I must go to the butcher's.",
+        "have 的过去式 had：I had roast beef and potatoes.",
+        "need 作实义动词：I need some bread."
+      ],
+      ex:[["I must go to the grocer's. I need some tea.","我得去杂货店，我需要买点茶。"],["I had roast beef and potatoes for lunch.","我午饭吃了烤牛肉和土豆。"]],
+      trap:"had 既能表示“有（过去）”，也能表示“吃了”，要看宾语。",
+      quiz:[
+        {q:"I ___ some bread. I'll go to the baker's.", o:["need","needs","am need"], a:0, e:"need 作实义动词，主语 I 用原形。"},
+        {q:"I ___ roast beef for lunch yesterday.", o:["have","had","has"], a:1, e:"过去时用 had。"}
+      ]
+    },
+    {
+      id:"n33", lesson:"L83-86", lv:3, title:"现在完成时入门", en:"Present Perfect",
+      sum:"Have you had lunch? —— have/has + 过去分词，说的是“到现在为止”的情况。",
+      points:[
+        "结构 have/has + 过去分词：I have finished. / She has gone.",
+        "问经历：Have you ever been to Paris?",
+        "常与 already、yet、never、ever 连用。"
+      ],
+      ex:[["Have you had lunch? Yes, I have.","你吃过午饭了吗？吃过了。"],["I have never been to Paris.","我从没去过巴黎。"]],
+      trap:"现在完成时不能与 yesterday 这类明确过去时间连用。",
+      quiz:[
+        {q:"___ you had lunch?", o:["Do","Have","Are"], a:1, e:"现在完成时疑问用 Have。"},
+        {q:"She ___ to Paris twice.", o:["has been","has gone","went"], a:0, e:"表经历用 have/has been to。"}
+      ]
+    },
+    {
+      id:"n34", lesson:"L87-88", lv:3, title:"already 与 yet", en:"Already & Yet",
+      sum:"I've already had lunch. / Have you had lunch yet? —— 肯定用 already，疑问否定用 yet。",
+      points:[
+        "already 用于肯定句，常在 have 后、过去分词前。",
+        "yet 用于疑问句和否定句，放句末。",
+        "just 表示“刚刚”：I've just finished."
+      ],
+      ex:[["I've already had lunch.","我已经吃过午饭了。"],["Have you finished your homework yet?","你作业写完了吗？"]],
+      trap:"yet 一般不用于肯定句：I have finished yet 是错的。",
+      quiz:[
+        {q:"I've ___ had lunch.", o:["yet","already","ever"], a:1, e:"肯定句用 already。"},
+        {q:"Have you finished ___?", o:["already","yet","still"], a:1, e:"疑问句句末用 yet。"}
+      ]
+    },
+    {
+      id:"n35", lesson:"L89-90", lv:3, title:"for sale 与完成时问答", en:"For Sale",
+      sum:"This house has been on the market for months. —— 完成时也能说“一直如此”。",
+      points:[
+        "for sale 表示“待售”，on sale 表示“打折出售”。",
+        "完成时可表持续：I have lived here for ten years.",
+        "since 接时间点，for 接时间段。"
+      ],
+      ex:[["The house has been for sale for two months.","这房子已经挂牌出售两个月了。"],["I have known him since 2015.","我从 2015 年就认识他。"]],
+      trap:"for + 时间段，since + 时间点：since three years 是错的。",
+      quiz:[
+        {q:"I have lived here ___ ten years.", o:["since","for","from"], a:1, e:"for + 时间段。"},
+        {q:"I have known him ___ 2015.", o:["for","since","in"], a:1, e:"since + 时间点。"}
+      ]
+    },
+    {
+      id:"n36", lesson:"L91-94", lv:2, title:"will 与将来表达", en:"Will",
+      sum:"When will you see him? —— will + 原形，表示将来。",
+      points:[
+        "will + 动词原形，无人称变化。",
+        "问将来：When will you...? / Will you...?",
+        "时间状语从句用一般现在表将来：When he comes, I'll tell him."
+      ],
+      ex:[["When will you see him? I'll see him tomorrow.","你什么时候见他？明天。"],["I'll telephone you when I arrive.","我到了就给你打电话。"]],
+      trap:"when 引导的时间状语从句里不用 will：when he will come 是错的。",
+      quiz:[
+        {q:"When ___ you see him?", o:["will","do","are"], a:0, e:"将来用 will。"},
+        {q:"I'll call you when I ___ there.", o:["get","will get","got"], a:0, e:"时间状语从句用一般现在表将来。"}
+      ]
+    }
+  ],
+  exam:[
+    {q:"___ you see him yesterday?", o:["Did","Do","Have"], a:0, e:"过去疑问用 Did。"},
+    {q:"I ___ go to the party.", o:["didn't","don't","wasn't"], a:0, e:"过去否定 didn't + 原形。"},
+    {q:"___ you had lunch?", o:["Do","Have","Are"], a:1, e:"完成时疑问用 Have。"},
+    {q:"I've ___ had lunch.", o:["yet","already","ever"], a:1, e:"肯定句用 already。"},
+    {q:"I have lived here ___ ten years.", o:["since","for","from"], a:1, e:"for + 时间段。"},
+    {q:"I'll call you when I ___ there.", o:["get","will get","got"], a:0, e:"主将从现。"}
+  ]
+},
+{
+  id:"n7", no:7, title:"从句与比较", en:"Lesson 95–112",
+  desc:"He says that... / It's the most expensive model. —— 宾语从句、too/enough、比较级和最高级。",
+  items:[
+    {
+      id:"n37", lesson:"L95-98", lv:3, title:"时间与所有格细节", en:"Time & Possession",
+      sum:"What's the exact time? / Whose is it? —— 精确时间和所属关系。",
+      points:[
+        "精确时间：It's five past seven. / It's twenty to eight.",
+        "whose 可单独使用：Whose is this? It's mine.",
+        "名词所有格修饰无生命物时常用 of：the door of the room。"
+      ],
+      ex:[["What's the exact time? It's five past seven.","现在几点？七点零五。"],["Whose is this case? It's mine.","这个箱子是谁的？我的。"]],
+      trap:"英语里不说 the room's door 更自然，通常用 the door of the room。",
+      quiz:[
+        {q:"It's twenty ___ eight.（7:40）", o:["past","to","of"], a:1, e:"差二十分，用 to。"},
+        {q:"Whose is this? It's ___.", o:["my","mine","me"], a:1, e:"单独使用名词性物主代词。"}
+      ]
+    },
+    {
+      id:"n38", lesson:"L99-102", lv:3, title:"宾语从句 he says that", en:"Object Clause",
+      sum:"He says that he's tired. —— that 引导宾语从句，口语里常省略。",
+      points:[
+        "He says (that) he is busy. —— that 可省略。",
+        "从句用陈述语序，不用疑问语序。",
+        "主句过去时，从句时态相应过去化。"
+      ],
+      ex:[["He says that he is very busy.","他说他很忙。"],["She told me she was tired.","她告诉我她累了。"]],
+      trap:"从句语序不能倒装：He asked where I was going，不是 where was I going。",
+      quiz:[
+        {q:"He says ___ he is busy.", o:["that","what","if"], a:0, e:"that 引导宾语从句，可省略。"},
+        {q:"She told me she ___ tired.", o:["is","was","be"], a:1, e:"主句过去时，从句相应过去化。"}
+      ]
+    },
+    {
+      id:"n39", lesson:"L103-104", lv:3, title:"too / very / enough", en:"Degree",
+      sum:"The case is too heavy. / He isn't strong enough. —— 程度词的搭配各不相同。",
+      points:[
+        "too + 形容词：too heavy（太重）。",
+        "形容词 + enough：strong enough（够强壮）；enough 放在形容词后。",
+        "very 只加强语气，不表示“过度”。"
+      ],
+      ex:[["The case is too heavy for me.","这个箱子对我来说太重了。"],["He isn't strong enough to lift it.","他不够强壮，搬不动。"]],
+      trap:"enough 位置：形容词/副词后用 enough，名词前用 enough：enough money。",
+      quiz:[
+        {q:"The case is ___ heavy for me.", o:["too","enough","very much"], a:0, e:"“太……以致不能”用 too。"},
+        {q:"He isn't strong ___ to lift it.", o:["too","enough","very"], a:1, e:"形容词后用 enough。"}
+      ]
+    },
+    {
+      id:"n40", lesson:"L105-108", lv:3, title:"want sb to do", en:"Want somebody to do",
+      sum:"I want you to type this letter. —— want 后面接“人 + to do”。",
+      points:[
+        "want sb to do sth：I want you to come early.",
+        "tell / ask / would like 也是同样结构。",
+        "否定把 not 放在 to 前：I want you not to smoke."
+      ],
+      ex:[["I want you to type this letter.","我要你把这封信打出来。"],["She asked me to wait outside.","她让我在外面等。"]],
+      trap:"want 后不能直接接 that 从句：I want that you come 是错的。",
+      quiz:[
+        {q:"I want you ___ this letter.", o:["type","to type","typing"], a:1, e:"want sb to do。"},
+        {q:"She asked me ___ outside.", o:["wait","to wait","waiting"], a:1, e:"ask sb to do。"}
+      ]
+    },
+    {
+      id:"n41", lesson:"L109-110", lv:3, title:"比较级", en:"Comparatives",
+      sum:"This model is cheaper than that one. —— 两者比较用比较级 + than。",
+      points:[
+        "短词加 -er：cheaper、larger；长词用 more：more expensive。",
+        "比较级 + than 引出比较对象。",
+        "不规则：good-better、bad-worse、many/much-more。"
+      ],
+      ex:[["This model is cheaper than that one.","这个型号比那个便宜。"],["This one is more expensive than the other.","这个比另一个贵。"]],
+      trap:"比较级不能和 very 连用：very cheaper 是错的，可加 much。",
+      quiz:[
+        {q:"This model is ___ than that one.", o:["cheap","cheaper","cheapest"], a:1, e:"两者比较用比较级。"},
+        {q:"This is ___ expensive than that.", o:["more","much","most"], a:0, e:"多音节用 more。"}
+      ]
+    },
+    {
+      id:"n42", lesson:"L111-112", lv:3, title:"最高级", en:"Superlatives",
+      sum:"It's the most expensive model in the shop. —— 三者以上比较用最高级，前面加 the。",
+      points:[
+        "最高级前加 the：the cheapest、the most expensive。",
+        "要用 in / of 给出范围：the best in the shop。",
+        "不规则：good-best、bad-worst。"
+      ],
+      ex:[["It's the most expensive model in the shop.","这是店里最贵的型号。"],["This is the best one of the three.","这是三个里最好的。"]],
+      trap:"最高级前必须加 the，且必须有比较范围，否则句子不完整。",
+      quiz:[
+        {q:"It's ___ expensive model in the shop.", o:["most","the most","more"], a:1, e:"最高级前加 the。"},
+        {q:"This is the ___ of the three.", o:["good","better","best"], a:2, e:"三者以上用最高级 best。"}
+      ]
+    }
+  ],
+  exam:[
+    {q:"It's twenty ___ eight.（7:40）", o:["past","to","of"], a:1, e:"差二十分用 to。"},
+    {q:"He says ___ he is busy.", o:["that","what","if"], a:0, e:"that 引导宾语从句。"},
+    {q:"The case is ___ heavy for me.", o:["too","enough","very much"], a:0, e:"too + 形容词。"},
+    {q:"He isn't strong ___ to lift it.", o:["too","enough","very"], a:1, e:"形容词后 enough。"},
+    {q:"I want you ___ this letter.", o:["type","to type","typing"], a:1, e:"want sb to do。"},
+    {q:"It's ___ expensive model in the shop.", o:["most","the most","more"], a:1, e:"最高级前加 the。"}
+  ]
+},
+{
+  id:"n8", no:8, title:"情态推测与复合句", en:"Lesson 113–144",
+  desc:"She must be an actress. / If you eat too much, you'll get fat. —— 第一册的收尾难点。",
+  items:[
+    {
+      id:"n43", lesson:"L113-116", lv:3, title:"不定代词 some/any/no/every", en:"Indefinite Pronouns",
+      sum:"I've got none. / Everyone is here. —— some、any、no、every 加 -thing/-body/-one。",
+      points:[
+        "some 用于肯定，any 用于疑问和否定，no = not any。",
+        "someone / anyone / no one / everyone 作主语时谓语用单数。",
+        "none 表示“一个也没有”，可指人或物。"
+      ],
+      ex:[["I've got none. I need some change.","我一个也没有，我需要些零钱。"],["Everyone is here today.","今天大家都到了。"]],
+      trap:"everyone 虽然意思是“所有人”，谓语仍用单数：Everyone is here。",
+      quiz:[
+        {q:"___ is here today.", o:["Everyone","All","Every"], a:0, e:"everyone 作主语，谓语用单数。"},
+        {q:"I've got ___. I need some change.", o:["none","no one","nothing"], a:0, e:"指代前面提到的零钱，用 none。"}
+      ]
+    },
+    {
+      id:"n44", lesson:"L117-120", lv:3, title:"过去进行时", en:"Past Continuous",
+      sum:"What were you doing at eight? I was having breakfast. —— 过去某一刻正在做。",
+      points:[
+        "结构 was/were + doing。",
+        "常与 at eight yesterday、when he arrived 连用。",
+        "when 后常接一般过去时，表示“在那一刻”。"
+      ],
+      ex:[["What were you doing at eight last night? I was having dinner.","昨晚八点你在做什么？我在吃晚饭。"],["It was raining when we left.","我们走的时候正在下雨。"]],
+      trap:"过去进行时需要一个过去的参照点，不能单独讲完一件事。",
+      quiz:[
+        {q:"What ___ you doing at eight?", o:["was","were","are"], a:1, e:"主语 you 用 were。"},
+        {q:"It ___ raining when we left.", o:["was","were","is"], a:0, e:"it 用 was。"}
+      ]
+    },
+    {
+      id:"n45", lesson:"L121-124", lv:3, title:"定语从句 who / which / that", en:"Relative Clauses",
+      sum:"The man in a hat is my uncle. / The book which I bought... —— 用从句修饰名词。",
+      points:[
+        "who 指人，which 指物，that 指人或物。",
+        "关系代词在从句中作主语或宾语：the man who lives next door。",
+        "作宾语时可省略：the book (that) I bought。"
+      ],
+      ex:[["The man who lives next door is a doctor.","住在隔壁的那个人是医生。"],["This is the book which I told you about.","这就是我跟你说过的那本书。"]],
+      trap:"先行词是物时不能用 who：the book who I read 是错的。",
+      quiz:[
+        {q:"The man ___ lives next door is a doctor.", o:["which","who","whose"], a:1, e:"指人用 who。"},
+        {q:"This is the book ___ I told you about.", o:["who","which","whose"], a:1, e:"指物用 which。"}
+      ]
+    },
+    {
+      id:"n46", lesson:"L125-128", lv:3, title:"have to 与 must be", en:"Obligation & Deduction",
+      sum:"I have to get up early. / She must be an actress. —— have to 表客观需要，must be 表推测。",
+      points:[
+        "have to 表示客观上的“不得不”，有人称和时态变化：He has to / I had to。",
+        "must be 表示肯定推测：She must be tired.",
+        "don't have to 表示“不必”。"
+      ],
+      ex:[["I have to get up early tomorrow.","我明天得早起。"],["She must be an actress. She's very famous.","她一定是个演员，她很有名。"]],
+      trap:"must 是主观“必须”，have to 是客观“不得不”；否定意思也不同（mustn't 禁止 / don't have to 不必）。",
+      quiz:[
+        {q:"He ___ get up early every day.", o:["have to","has to","must to"], a:1, e:"第三人称单数用 has to。"},
+        {q:"She ___ be tired; she worked all day.", o:["must","can't","needn't"], a:0, e:"肯定推测用 must be。"}
+      ]
+    },
+    {
+      id:"n47", lesson:"L129-136", lv:3, title:"can't be / may be 与间接引语", en:"Deduction & Reported Speech",
+      sum:"He can't be ill. / He may be at home. / He said he was tired. —— 推测与转述。",
+      points:[
+        "can't be 表示“不可能”，may/might be 表示“可能”。",
+        "间接引语只改人称和时态，不改意思：He said (that) he was tired。",
+        "转述疑问句用陈述语序：He asked where I lived。"
+      ],
+      ex:[["He can't be ill. He's playing football.","他不可能生病，他正在踢球。"],["He said that he was very busy.","他说他很忙。"]],
+      trap:"must be 的否定推测用 can't be，不用 mustn't be。",
+      quiz:[
+        {q:"He ___ be ill; he's playing football.", o:["must","can't","may"], a:1, e:"不可能用 can't be。"},
+        {q:"He said he ___ very busy.", o:["is","was","be"], a:1, e:"间接引语，时态后退。"}
+      ]
+    },
+    {
+      id:"n48", lesson:"L137-144", lv:3, title:"条件句与反义疑问", en:"If & Tag Questions",
+      sum:"If you eat too much, you'll get fat. / You're a student, aren't you? —— 第一册最后两块。",
+      points:[
+        "if 条件句：主句将来，从句用一般现在（主将从现）。",
+        "反义疑问：前肯后否、前否后肯，助动词与主句一致。",
+        "回答反义疑问看事实，不看问法：Yes 表示“的确如此”。"
+      ],
+      ex:[["If you eat too much, you'll get fat.","如果你吃太多，会变胖。"],["You're a student, aren't you? Yes, I am.","你是学生吧？是的。"]],
+      trap:"反义疑问的助动词必须和主句一致：You like it, don't you? 不是 aren't you。",
+      quiz:[
+        {q:"If you eat too much, you ___ fat.", o:["get","will get","got"], a:1, e:"主将从现。"},
+        {q:"You like coffee, ___?", o:["don't you","aren't you","do you"], a:0, e:"前肯后否，助动词用 don't。"}
+      ]
+    }
+  ],
+  exam:[
+    {q:"___ is here today.", o:["Everyone","All","Every"], a:0, e:"everyone 谓语用单数。"},
+    {q:"What ___ you doing at eight?", o:["was","were","are"], a:1, e:"you 用 were。"},
+    {q:"The man ___ lives next door is a doctor.", o:["which","who","whose"], a:1, e:"指人用 who。"},
+    {q:"He ___ get up early every day.", o:["have to","has to","must to"], a:1, e:"第三人称单数用 has to。"},
+    {q:"He ___ be ill; he's playing football.", o:["must","can't","may"], a:1, e:"不可能用 can't be。"},
+    {q:"You like coffee, ___?", o:["don't you","aren't you","do you"], a:0, e:"前肯后否。"}
+  ]
+}
+];
+
+const UNITS = U_B.concat(U_I, U_A, U_N);
+
+/* =========================================================
+   状态
+   ========================================================= */
+const KEY = "grammar_map_v2";
+let store = loadStore();
+function loadStore(){
+  try{
+    const o = JSON.parse(localStorage.getItem(KEY) || "{}");
+    return { learned:o.learned||{}, log:o.log||{}, quiz:o.quiz||{right:0,total:0}, exam:o.exam||{} };
+  }catch(e){
+    return { learned:{}, log:{}, quiz:{right:0,total:0}, exam:{} };
+  }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+
+function fmt(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function todayStr(){ return fmt(new Date()); }
+function dateAdd(d,n){ const x=new Date(d.getTime()); x.setDate(x.getDate()+n); return x; }
+
+let state = { level:"b", keyword:"" };
+let currentUnit = null;
+let currentPoint = null;
+
+function levelOf(id){ return LEVELS.find(l => l.id === id); }
+function unitsOf(lv){ return UNITS.filter(u => u.id.charAt(0) === lv); }
+function itemsOf(lv){ return unitsOf(lv).reduce((a,u) => a.concat(u.items), []); }
+function allItems(){ return UNITS.reduce((a,u) => a.concat(u.items), []); }
+
+function streak(){
+  let n = 0, cursor = new Date();
+  if(!store.log[fmt(cursor)]) cursor = dateAdd(cursor, -1);
+  while(store.log[fmt(cursor)]){ n++; cursor = dateAdd(cursor, -1); if(n > 400) break; }
+  return n;
+}
+function passedCount(){
+  return UNITS.filter(u => {
+    const e = store.exam[u.id];
+    return e && e.best >= Math.ceil(u.exam.length * 0.8);
+  }).length;
+}
+
+/* =========================================================
+   渲染
+   ========================================================= */
+function renderHeader(){
+  const lv = levelOf(state.level);
+  const its = itemsOf(state.level);
+  const done = its.filter(i => store.learned[i.id]).length;
+  document.getElementById("barFill").style.width = Math.round(done/its.length*100) + "%";
+  document.getElementById("barFill").style.background = "linear-gradient(90deg," + lv.color + ",#39a184)";
+  document.getElementById("barNum").textContent = lv.name + " " + done + " / " + its.length;
+
+  const totalItems = allItems().length;
+  const totalDone = allItems().filter(i => store.learned[i.id]).length;
+  document.getElementById("statDone").innerHTML = totalDone + "<small> / " + totalItems + "</small>";
+  document.getElementById("statDoneNote").textContent = totalDone === 0 ? "还没开始" : "完成度 " + Math.round(totalDone/totalItems*100) + "%";
+
+  const pc = passedCount();
+  document.getElementById("statExam").innerHTML = pc + "<small> / " + UNITS.length + "</small>";
+  document.getElementById("statExamNote").textContent = pc === 0 ? "还没有通过记录" : (pc === UNITS.length ? "全部通过" : "继续加油");
+
+  const q = store.quiz;
+  document.getElementById("statQuiz").innerHTML = q.total + "<small> 题</small>";
+  document.getElementById("statQuizNote").textContent = "答对 " + q.right + " 题" + (q.total ? "（" + Math.round(q.right/q.total*100) + "%）" : "");
+
+  const st = streak();
+  document.getElementById("statStreak").innerHTML = st + "<small> 天</small>";
+  document.getElementById("statStreakNote").textContent = store.log[todayStr()] ? "今天已打卡" : "今天还没练习";
+}
+
+function renderTabs(){
+  const tabs = document.getElementById("tabs");
+  tabs.innerHTML = LEVELS.map(l => {
+    const its = itemsOf(l.id);
+    const done = its.filter(i => store.learned[i.id]).length;
+    return '<button class="level-tab' + (state.level===l.id?" on":"") + '" data-lv="' + l.id + '">'
+         + l.name + '<b>' + done + "/" + its.length + '</b></button>';
+  }).join("");
+  tabs.querySelectorAll(".level-tab").forEach(b => {
+    b.addEventListener("click", () => {
+      state.level = b.dataset.lv;
+      renderTabs(); renderLevel(); renderHeader();
+      window.scrollTo({top:document.getElementById("levelIntro").offsetTop - 110, behavior:"smooth"});
+    });
+  });
+}
+
+function renderLevel(){
+  const lv = levelOf(state.level);
+  const its = itemsOf(state.level);
+  const done = its.filter(i => store.learned[i.id]).length;
+  const examPassed = unitsOf(state.level).filter(u => {
+    const e = store.exam[u.id];
+    return e && e.best >= Math.ceil(u.exam.length*0.8);
+  }).length;
+
+  document.getElementById("levelIntro").style.setProperty("--lc", lv.color);
+  document.getElementById("levelIntro").innerHTML =
+      '<h2 style="--lc:' + lv.color + '"><span>' + lv.name + '</span><span class="lv-en">' + lv.en + '</span></h2>'
+    + '<p>' + lv.desc + '</p>'
+    + '<div class="lv-line" style="background:' + lv.color + '"></div>';
+
+  const map = document.getElementById("map");
+  const kw = state.keyword.trim().toLowerCase();
+  let html = "";
+
+  unitsOf(state.level).forEach(u => {
+    const list = u.items.filter(i => !kw
+      || i.title.toLowerCase().indexOf(kw) > -1
+      || i.en.toLowerCase().indexOf(kw) > -1
+      || i.sum.toLowerCase().indexOf(kw) > -1);
+    if(kw && !list.length) return;
+
+    html += '<section class="unit" id="' + u.id + '" style="--lc:' + lv.color + '">';
+    html += '<div class="unit-head"><span class="unit-tag" style="background:' + lv.color + '">Unit ' + u.no + '</span>'
+          + '<span class="unit-title">' + u.title + '</span>'
+          + '<span class="unit-meta">' + u.items.length + ' 个知识点 · ' + u.items.filter(i=>store.learned[i.id]).length + ' 已掌握</span></div>';
+    html += '<p class="unit-desc">' + u.desc + '</p><div class="grid">';
+
+    list.forEach(i => {
+      const isDone = !!store.learned[i.id];
+      const seq = String(allItems().findIndex(x => x.id === i.id) + 1);
+      let dots = "";
+      for(let k=1;k<=3;k++) dots += '<i class="' + (k <= i.lv ? "on" : "") + '"></i>';
+      html += '<button class="card' + (isDone?" done":"") + '" data-point="' + i.id + '">'
+            + '<div class="card-top"><span class="card-no">' + (i.lesson || ("0"+seq).slice(-2)) + '</span><span class="dots">' + dots + '</span></div>'
+            + '<span class="card-title">' + i.title + '</span>'
+            + '<span class="card-en">' + i.en + '</span>'
+            + '<div class="card-foot"><span class="card-state">' + (isDone?"已掌握":"未开始") + '</span></div>'
+            + (isDone?'<span class="card-check">✓</span>':'')
+            + '</button>';
+    });
+    html += '</div>';
+
+    const e = store.exam[u.id];
+    const pass = e && e.best >= Math.ceil(u.exam.length*0.8);
+    html += '<div class="exam-bar' + (pass?" done":"") + '">'
+          + '<div class="exam-icon">' + (pass?"✓":"试") + '</div>'
+          + '<div class="exam-text"><span class="exam-name">单元考试 · Unit ' + u.no + ' 综合测验</span>'
+          + '<span class="exam-sub">' + u.exam.length + ' 题 · 及格线 80%'
+          + (e ? ' · 最高 ' + e.best + '/' + u.exam.length + ' 题' : ' · 尚未参加')
+          + '</span></div>'
+          + '<button class="exam-btn' + (e?" ghost":"") + '" data-exam="' + u.id + '">' + (e?"重新考试":"开始考试") + '</button>'
+          + '</div></section>';
+  });
+
+  if(!html) html = '<p style="color:var(--muted);font-size:14px;padding:26px 0">没有匹配的知识点，换个词试试。</p>';
+  map.innerHTML = html;
+  map.querySelectorAll(".card").forEach(c => c.addEventListener("click", () => openPoint(c.dataset.point)));
+  map.querySelectorAll(".exam-btn").forEach(b => b.addEventListener("click", () => openExam(b.dataset.exam)));
+}
+
+function renderHeat(){
+  const grid = document.getElementById("heatGrid");
+  const today = new Date(); today.setHours(0,0,0,0);
+  const cells = 12*7;
+  let start = dateAdd(today, -(cells-1));
+  start = dateAdd(start, -start.getDay());
+  let html = "";
+  for(let i=0;i<cells;i++){
+    const d = dateAdd(start, i), key = fmt(d);
+    const future = d > today, count = store.log[key] || 0;
+    let lv = "";
+    if(count>=1 && count<=2) lv=" l1"; else if(count>=3 && count<=5) lv=" l2";
+    else if(count>=6 && count<=9) lv=" l3"; else if(count>=10) lv=" l4";
+    html += '<div class="cell' + (future?" future":lv) + (key===fmt(today)?" today":"")
+          + '" title="' + (future?"":key+" · "+count+" 题") + '"></div>';
+  }
+  grid.innerHTML = html;
+  const days = Object.keys(store.log).filter(k => store.log[k] > 0).length;
+  document.getElementById("heatMeta").textContent = "近 12 周 · 已学习 " + days + " 天";
+}
+
+/* =========================================================
+   知识点弹层
+   ========================================================= */
+function openPoint(id){
+  let d = null, unit = null;
+  UNITS.forEach(u => u.items.forEach(i => { if(i.id === id){ d = i; unit = u; } }));
+  if(!d) return;
+  currentPoint = id;
+  currentUnit = unit.id;
+  const lv = levelOf(unit.id.charAt(0));
+
+  let html = '<div class="sheet-head" style="--lc:' + lv.color + '">'
+    + '<div class="sheet-kicker">' + lv.name + ' · Unit ' + unit.no + ' ' + unit.title + '</div>'
+    + '<h2 class="sheet-title">' + d.title + '</h2>'
+    + '<div class="sheet-en">' + d.en + '</div>'
+    + '<button class="close" id="closeBtn">×</button></div>';
+
+  html += '<div class="sheet-body">';
+  html += '<p class="summary">' + d.sum + '</p>';
+  html += '<div class="sec-label">核心要点</div><ul class="pts">' + d.points.map(p => '<li>' + p + '</li>').join("") + '</ul>';
+  html += '<div class="sec-label">例句</div>' + d.ex.map(e => '<div class="ex"><p class="en">' + e[0] + '</p><p class="cn">' + e[1] + '</p></div>').join("");
+  html += '<div class="sec-label">易错点</div><div class="trap"><b>注意</b>　' + d.trap + '</div>';
+  html += '<div class="sec-label">小测</div>';
+  d.quiz.forEach((q, qi) => {
+    html += '<div class="quiz" data-locked="0"><p class="q-text">' + (qi+1) + '. ' + q.q + '</p><div class="opts">'
+         + q.o.map((o, oi) => '<button class="opt" data-qi="' + qi + '" data-oi="' + oi + '"><span class="opt-key">' + "ABC"[oi] + '</span><span>' + o + '</span></button>').join("")
+         + '</div><p class="explain">' + q.e + '</p></div>';
+  });
+  html += '</div>';
+
+  const isDone = !!store.learned[d.id];
+  html += '<div class="sheet-foot">'
+       + '<button class="btn btn-main" id="markBtn">' + (isDone?"取消「已掌握」":"标记为已掌握") + '</button>'
+       + '<button class="btn btn-ghost" id="nextBtn">下一个 →</button></div>';
+
+  showSheet(html, lv.color);
+  document.getElementById("closeBtn").addEventListener("click", closeSheet);
+  document.getElementById("markBtn").addEventListener("click", () => {
+    const on = !!store.learned[d.id];
+    if(on) delete store.learned[d.id]; else store.learned[d.id] = Date.now();
+    save(); renderHeader(); renderTabs(); renderLevel();
+    document.getElementById("markBtn").textContent = on ? "标记为已掌握" : "取消「已掌握」";
+    toast(on ? "已取消标记" : "标记完成，继续保持");
+  });
+  document.getElementById("nextBtn").addEventListener("click", () => {
+    const list = allItems();
+    const idx = list.findIndex(x => x.id === d.id);
+    openPoint(list[(idx+1) % list.length].id);
+  });
+  document.querySelectorAll("#sheet .opt").forEach(btn => {
+    btn.addEventListener("click", () => answerPoint(btn, d));
+  });
+}
+
+function answerPoint(btn, d){
+  const wrap = btn.closest(".quiz");
+  if(wrap.dataset.locked === "1") return;
+  wrap.dataset.locked = "1";
+  const qi = Number(btn.dataset.qi), oi = Number(btn.dataset.oi), q = d.quiz[qi];
+
+  wrap.querySelectorAll(".opt").forEach((b, i) => {
+    b.disabled = true;
+    if(i === q.a) b.classList.add("right");
+    if(i === oi && oi !== q.a) b.classList.add("wrong");
+  });
+  wrap.querySelector(".explain").classList.add("show");
+
+  store.quiz.total++;
+  if(oi === q.a) store.quiz.right++;
+  const key = todayStr();
+  store.log[key] = (store.log[key] || 0) + 1;
+  save();
+  renderHeader(); renderHeat();
+  toast(oi === q.a ? "答对了 · 已打卡" : "记下来了 · 已打卡");
+}
+
+/* =========================================================
+   单元考试
+   ========================================================= */
+function openExam(unitId){
+  const unit = UNITS.find(u => u.id === unitId);
+  if(!unit) return;
+  const lv = levelOf(unit.id.charAt(0));
+  const answers = new Array(unit.exam.length).fill(-1);
+
+  let html = '<div class="sheet-head" style="--lc:' + lv.color + '">'
+    + '<div class="sheet-kicker">' + lv.name + ' · Unit ' + unit.no + ' 单元考试</div>'
+    + '<h2 class="sheet-title">' + unit.title + ' · 综合测验</h2>'
+    + '<div class="sheet-en">' + unit.exam.length + ' 题 · 及格线 80% · 可以重考</div>'
+    + '<button class="close" id="closeBtn">×</button></div>';
+
+  html += '<div class="sheet-body"><div id="examResult" class="result"></div>';
+  unit.exam.forEach((q, qi) => {
+    html += '<div class="quiz" data-qi="' + qi + '"><p class="q-text">' + (qi+1) + '. ' + q.q + '</p><div class="opts">'
+         + q.o.map((o, oi) => '<button class="opt" data-qi="' + qi + '" data-oi="' + oi + '"><span class="opt-key">' + "ABC"[oi] + '</span><span>' + o + '</span></button>').join("")
+         + '</div><p class="explain">' + q.e + '</p></div>';
+  });
+  html += '</div>';
+
+  html += '<div class="sheet-foot"><button class="btn btn-main" id="submitBtn">交卷</button>'
+       + '<button class="btn btn-ghost" id="closeFoot">稍后再做</button></div>';
+
+  showSheet(html, lv.color);
+  document.getElementById("closeBtn").addEventListener("click", closeSheet);
+  document.getElementById("closeFoot").addEventListener("click", closeSheet);
+
+  document.querySelectorAll("#sheet .opt").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if(btn.disabled) return;
+      const qi = Number(btn.dataset.qi), oi = Number(btn.dataset.oi);
+      answers[qi] = oi;
+      const wrap = btn.closest(".quiz");
+      wrap.querySelectorAll(".opt").forEach(b => b.classList.remove("sel"));
+      btn.classList.add("sel");
+    });
+  });
+
+  document.getElementById("submitBtn").addEventListener("click", () => {
+    const unanswered = answers.filter(a => a < 0).length;
+    if(unanswered > 0){
+      toast("还有 " + unanswered + " 题没作答");
+      return;
+    }
+    let right = 0;
+    unit.exam.forEach((q, qi) => {
+      const wrap = document.querySelector('#sheet .quiz[data-qi="' + qi + '"]');
+      wrap.querySelectorAll(".opt").forEach((b, oi) => {
+        b.disabled = true;
+        b.classList.remove("sel");
+        if(oi === q.a) b.classList.add("right");
+        if(oi === answers[qi] && oi !== q.a) b.classList.add("wrong");
+      });
+      wrap.querySelector(".explain").classList.add("show");
+      if(answers[qi] === q.a) right++;
+    });
+
+    const total = unit.exam.length;
+    const need = Math.ceil(total * 0.8);
+    const pass = right >= need;
+
+    const prev = store.exam[unit.id] || {best:0};
+    store.exam[unit.id] = {best:Math.max(prev.best, right), total:total, date:todayStr()};
+
+    store.quiz.total += total;
+    store.quiz.right += right;
+    const key = todayStr();
+    store.log[key] = (store.log[key] || 0) + total;
+    save();
+
+    const box = document.getElementById("examResult");
+    box.className = "result show " + (pass ? "pass" : "fail");
+    box.innerHTML = '<div class="result-score">' + right + '/' + total + '</div>'
+      + '<div class="result-text"><b>' + (pass ? "通过，Unit " + unit.no + " 完成" : "差一点，再看一遍要点") + '</b>'
+      + (pass ? "正确率 " + Math.round(right/total*100) + "%，可以进下一个单元了" : "及格需要 " + need + " 题，错题解析在下方")
+      + '</div><div class="exam-progress">历史最高 ' + store.exam[unit.id].best + '/' + total + '</div>';
+
+    document.getElementById("submitBtn").textContent = "关闭";
+    document.getElementById("submitBtn").onclick = closeSheet;
+    document.getElementById("examResult").scrollIntoView({behavior:"smooth", block:"nearest"});
+
+    renderHeader(); renderTabs(); renderLevel(); renderHeat();
+    toast(pass ? "通过考试 · 已记录" : "已记录成绩");
+  });
+}
+
+/* =========================================================
+   通用
+   ========================================================= */
+function showSheet(html, color){
+  const sheet = document.getElementById("sheet");
+  sheet.innerHTML = html;
+  if(color) sheet.style.setProperty("--lc", color);
+  document.getElementById("overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+  sheet.parentElement.scrollTop = 0;
+}
+function closeSheet(){
+  document.getElementById("overlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+document.getElementById("overlay").addEventListener("click", e => {
+  if(e.target.id === "overlay") closeSheet();
+});
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeSheet(); });
+
+let toastTimer = null;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1700);
+}
+
+document.getElementById("search").addEventListener("input", e => {
+  state.keyword = e.target.value;
+  renderLevel();
+});
+
+renderHeader();
+renderTabs();
+renderLevel();
+renderHeat();
+</script>
+</body>
+</html>
