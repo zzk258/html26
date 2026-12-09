@@ -51,7 +51,7 @@ if errorlevel 1 goto fail
 if errorlevel 1 goto fail
 
 echo.
-echo 完成。等 1-2 分钟刷新 https://zzk258.github.io/html2026/
+echo 完成。等 1-2 分钟刷新 https://zzk258.github.io/html26/
 pause
 exit /b 0
 
